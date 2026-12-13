@@ -53,10 +53,12 @@
   .opt.sel { border-color: #c15b3c; background: #fdf3ee; }
   .opt b { color: #c15b3c; font-weight: 600; flex: 0 0 auto; }
   .back {
-    align-self: flex-start; border: none; background: none; color: #a08a76;
-    font-size: 14px; font-family: inherit; padding: 0; margin: 0 0 16px; cursor: pointer;
+    margin-top: 20px; width: 100%; padding: 14px; border-radius: 14px;
+    border: 1.5px solid #d9c8b4; background: #fff; color: #7a6553;
+    font-size: 15.5px; font-family: inherit; cursor: pointer; font-weight: 500;
+    transition: all .14s ease;
   }
-  .back:active { color: #c15b3c; }
+  .back:active { border-color: #c15b3c; color: #c15b3c; background: #fdf3ee; }
 
   /* 结果 */
   #result { flex: 1; }
@@ -101,10 +103,10 @@
       <div class="bar"><i id="barFill"></i></div>
       <div class="count" id="count">1/16</div>
     </div>
-    <button class="back hide" id="prevBtn">← 上一题（选错了可以回去重选）</button>
     <div class="qnum" id="qnum">01</div>
     <h2 class="qtext" id="qtext">题目</h2>
     <div class="opts" id="opts"></div>
+    <button class="back hide" id="prevBtn">← 上一题（选错了点这里重新选）</button>
   </section>
 
   <section id="result" class="hide">
