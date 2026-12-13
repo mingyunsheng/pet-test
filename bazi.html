@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>八字排盘 · 看你的四柱</title>
 <style>
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:100 900;font-display:swap;src:url("notosans-sc.woff2") format("woff2")}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:#f4efe4;color:#2a2521;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:48px}
+body{background:#f4efe4;color:#2a2521;font:16px/1.75 "Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding-bottom:48px}
 .wrap{max-width:480px;margin:0 auto;padding:26px 20px 0}
 .eyebrow{font-size:12px;letter-spacing:.32em;color:#a08a63;text-transform:uppercase;margin-bottom:14px}
-h1{font:700 38px/1.25 Georgia,"Songti SC","SimSun",serif;margin:0 0 14px;letter-spacing:1px}
+h1{font:700 38px/1.25 "Noto Sans SC",Georgia,serif;margin:0 0 14px;letter-spacing:1px}
 h1 em{font-style:normal;color:#a63a2f}
 .lead{font-size:15px;color:#5d5449;line-height:1.85;margin:0 0 22px}
 .marks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
@@ -30,14 +31,14 @@ select{width:100%;appearance:none;font-size:16px;padding:12px 14px;border:1px so
 .seg button.on{background:#2a2521;color:#f4efe4;border-color:#2a2521}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
 .pillar .pos{font-size:11px;color:#a08a63;letter-spacing:.14em;margin-bottom:8px}
-.pillar .g{font:700 34px/1.05 Georgia,"Songti SC",serif;color:#2a2521}
-.pillar .z{font:700 34px/1.05 Georgia,"Songti SC",serif;color:#a63a2f;margin-top:2px}
+.pillar .g{font:700 34px/1.05 "Noto Sans SC",Georgia,serif;color:#2a2521}
+.pillar .z{font:700 34px/1.05 "Noto Sans SC",Georgia,serif;color:#a63a2f;margin-top:2px}
 .pillar .meta{font-size:11px;color:#8a7a5e;margin-top:8px;line-height:1.5}
 .pillar .meta b{display:block;color:#5d5449;font-weight:600}
 .cg{display:flex;gap:4px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 .cg i{font-style:normal;font-size:11px;color:#8a7a5e;border:1px solid #e6dcc7;border-radius:5px;padding:1px 5px}
 .master{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.master .big{font:700 26px/1 Georgia,"Songti SC",serif}
+.master .big{font:700 26px/1 "Noto Sans SC",Georgia,serif}
 .master .sub{font-size:13px;color:#8a7a5e}
 .note{font-size:13px;color:#6b6154;line-height:1.75}
 .wx{margin-top:6px}
@@ -54,13 +55,13 @@ select{width:100%;appearance:none;font-size:16px;padding:12px 14px;border:1px so
 .dy .step{flex:0 0 84px;text-align:center;border:1px solid #e6dcc7;border-radius:10px;padding:10px 4px;background:#faf6ec}
 .dy .step.now{border-color:#a63a2f;background:#fdf6f4}
 .dy .step .age{font-size:11px;color:#a08a63}
-.dy .step .gz{font:700 20px/1.3 Georgia,"Songti SC",serif;margin:3px 0}
+.dy .step .gz{font:700 20px/1.3 "Noto Sans SC",Georgia,serif;margin:3px 0}
 .dy .step .sg{font-size:11px;color:#8a7a5e}
 .kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px dashed #ece3d2}
 .kv:last-child{border-bottom:0}
 .kv .k{color:#8a7a5e;flex:0 0 auto}
 .kv .v{text-align:right;color:#3d352c}
-.verse{font:15px/1.95 Georgia,"Songti SC",serif;color:#3d352c;background:#faf6ec;border-left:3px solid #b48a4a;padding:14px 16px;border-radius:0 8px 8px 0;margin-top:6px}
+.verse{font:15px/1.95 "Noto Sans SC",Georgia,serif;color:#3d352c;background:#faf6ec;border-left:3px solid #b48a4a;padding:14px 16px;border-radius:0 8px 8px 0;margin-top:6px}
 .disc{font-size:11px;color:#a08a63;line-height:1.8;margin:18px 0 30px;text-align:center}
 .hide{display:none}
 .pp-lead{font-size:13px;color:#5a4f42;line-height:1.9;margin-bottom:6px}
@@ -72,7 +73,7 @@ select{width:100%;appearance:none;font-size:16px;padding:12px 14px;border:1px so
 #loading{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 44%,#202b30 0%,#141b1f 55%,#0c1113 100%);transition:opacity .55s ease}
 #loading.out{opacity:0;pointer-events:none}
 #loading.hide{display:none}
-.bg-name{font:12px/1 Georgia,"Songti SC",serif;letter-spacing:.5em;color:#8a7a5c;margin-bottom:20px}
+.bg-name{font:12px/1 "Noto Sans SC",Georgia,serif;letter-spacing:.5em;color:#8a7a5c;margin-bottom:20px}
 .bg-wrap{position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center}
 .bg-glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(180,138,74,.3) 0%,rgba(180,138,74,.07) 45%,transparent 72%);animation:bgBreathe 2.4s ease-in-out infinite}
 .bg-disc{position:absolute;inset:0;animation:bgCW 9s linear infinite}
@@ -80,9 +81,9 @@ select{width:100%;appearance:none;font-size:16px;padding:12px 14px;border:1px so
 @keyframes bgBreathe{0%,100%{transform:scale(.9);opacity:.5}50%{transform:scale(1.1);opacity:1}}
 @keyframes bgCW{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes bgCCW{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
-.bg-step{margin-top:26px;font:14px/1.6 Georgia,"Songti SC",serif;letter-spacing:.3em;color:#d9c49a;min-height:22px}
+.bg-step{margin-top:26px;font:14px/1.6 "Noto Sans SC",Georgia,serif;letter-spacing:.3em;color:#d9c49a;min-height:22px}
 .bg-sub{margin-top:8px;font-size:11px;color:#6f6350;letter-spacing:.16em}
-.masthead{text-align:center;margin:4px 0 36px;font:700 68px/1.08 Georgia,"Songti SC","SimSun",serif;letter-spacing:.16em;text-indent:.16em}
+.masthead{text-align:center;margin:4px 0 36px;font:700 68px/1.08 "Noto Sans SC",Georgia,serif;letter-spacing:.16em;text-indent:.16em}
 .masthead .mk{color:#2a2521}
 .masthead .mr{color:#a63a2f}
 .masthead .mline{display:block;width:52px;height:1px;background:#c9b48a;margin:16px auto 0;text-indent:0}
@@ -10281,6 +10282,38 @@ function peopleCard(r) {
     '<div class="note" style="margin-top:12px">这里说的“旺”和“克”是性格和节奏合不合，不是好人坏人。合得来的人让你舒展，合不来的让你消耗，两种都不算错。</div></div>';
 }
 
+/* ---- 生肖三合六合 ---- */
+var ZHI_ANIMAL = { 子: "鼠", 丑: "牛", 寅: "虎", 卯: "兔", 辰: "龙", 巳: "蛇", 午: "马", 未: "羊", 申: "猴", 酉: "鸡", 戌: "狗", 亥: "猪" };
+var ZHI_PART = {
+  子: { s: ["申", "辰"], l: "丑", c: "午", h: "未" },
+  丑: { s: ["巳", "酉"], l: "子", c: "未", h: "午" },
+  寅: { s: ["午", "戌"], l: "亥", c: "申", h: "巳" },
+  卯: { s: ["亥", "未"], l: "戌", c: "酉", h: "辰" },
+  辰: { s: ["申", "子"], l: "酉", c: "戌", h: "卯" },
+  巳: { s: ["酉", "丑"], l: "申", c: "亥", h: "寅" },
+  午: { s: ["寅", "戌"], l: "未", c: "子", h: "丑" },
+  未: { s: ["卯", "亥"], l: "午", c: "丑", h: "子" },
+  申: { s: ["子", "辰"], l: "巳", c: "寅", h: "亥" },
+  酉: { s: ["巳", "丑"], l: "辰", c: "卯", h: "戌" },
+  戌: { s: ["寅", "午"], l: "卯", c: "辰", h: "酉" },
+  亥: { s: ["卯", "未"], l: "寅", c: "巳", h: "申" }
+};
+
+function shengxiaoCard(r) {
+  var pv = r.pillars && r.pillars.year;
+  if (!pv) return "";
+  var zhi = pv.zhi;
+  var pt = ZHI_PART[zhi];
+  if (!pt) return "";
+  function nm(z) { return ZHI_ANIMAL[z] + "（" + z + "）"; }
+  return '<div class="card"><div class="card-h">生肖合冲 · 你属' + zhi + ZHI_ANIMAL[zhi] + "</div>" +
+    '<div class="kv"><span class="k">天生一伙 · 三合</span><span class="v">' + nm(pt.s[0]) + "、" + nm(pt.s[1]) + "</span></div>" +
+    '<div class="kv"><span class="k">最容易熟 · 六合</span><span class="v">' + nm(pt.l) + "</span></div>" +
+    '<div class="kv"><span class="k">容易拧着 · 六冲</span><span class="v">' + nm(pt.c) + "</span></div>" +
+    '<div class="kv"><span class="k">处着别扭 · 六害</span><span class="v">' + nm(pt.h) + "</span></div>" +
+    '<div class="note" style="margin-top:12px">三合是一伙人凑成局，六合是一对最顺。合不一定就是好、冲也不一定就是坏——冲的人常常互相拽着长。看生肖只是粗看，两个人究竟合不合，还得看整张盘。</div></div>';
+}
+
 function render(r, cg) {
   var p = r.pillars, dm = r.dayMaster, st = r.strength, gj = r.geju;
   var gz = [p.year.ganZhi, p.month.ganZhi, p.day.ganZhi, p.hour ? p.hour.ganZhi : '—'].join(' ');
@@ -10337,6 +10370,9 @@ function render(r, cg) {
         return '<div class="kv"><span class="k"><span class="tag ' + cls + '">' + esc(x.type) + '</span></span><span class="v">' + esc(x.text) + '</span></div>';
       }).join('') + '</div>');
   }
+
+  // 4.5 生肖合冲
+  H.push(shengxiaoCard(r));
 
   // 5. 神煞
   var ss = r.shenSha || {};
