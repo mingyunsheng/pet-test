@@ -63,6 +63,25 @@ select{width:100%;appearance:none;font-size:16px;padding:12px 14px;border:1px so
 .verse{font:15px/1.95 Georgia,"Songti SC",serif;color:#3d352c;background:#faf6ec;border-left:3px solid #b48a4a;padding:14px 16px;border-radius:0 8px 8px 0;margin-top:6px}
 .disc{font-size:11px;color:#a08a63;line-height:1.8;margin:18px 0 30px;text-align:center}
 .hide{display:none}
+.pp-lead{font-size:13px;color:#5a4f42;line-height:1.9;margin-bottom:6px}
+.pp-h{font-size:12px;letter-spacing:.22em;color:#8a7550;margin:18px 0 6px}
+.pp-h.ke{color:#a06048}
+.pp-row{font-size:13px;line-height:1.85;color:#3d352c;padding:10px 0;border-bottom:1px dashed #e8ddc6}
+.pp-row:last-child{border-bottom:0}
+.pp-row b{color:#2a2521}
+#loading{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 44%,#202b30 0%,#141b1f 55%,#0c1113 100%);transition:opacity .55s ease}
+#loading.out{opacity:0;pointer-events:none}
+#loading.hide{display:none}
+.bg-name{font:12px/1 Georgia,"Songti SC",serif;letter-spacing:.5em;color:#8a7a5c;margin-bottom:20px}
+.bg-wrap{position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center}
+.bg-glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(180,138,74,.3) 0%,rgba(180,138,74,.07) 45%,transparent 72%);animation:bgBreathe 2.4s ease-in-out infinite}
+.bg-disc{position:absolute;inset:0;animation:bgCW 9s linear infinite}
+.bg-taiji{position:absolute;width:142px;height:142px;animation:bgCCW 5.5s linear infinite;filter:drop-shadow(0 0 16px rgba(180,138,74,.5))}
+@keyframes bgBreathe{0%,100%{transform:scale(.9);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+@keyframes bgCW{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes bgCCW{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.bg-step{margin-top:26px;font:14px/1.6 Georgia,"Songti SC",serif;letter-spacing:.3em;color:#d9c49a;min-height:22px}
+.bg-sub{margin-top:8px;font-size:11px;color:#6f6350;letter-spacing:.16em}
 </style>
 </head>
 <body>
@@ -105,6 +124,27 @@ select{width:100%;appearance:none;font-size:16px;padding:12px 14px;border:1px so
     <button class="btn ghost" onclick="go('home')">返回</button>
   </div>
 </section>
+
+<div id="loading" class="hide">
+  <div class="bg-name">排 盘 中</div>
+  <div class="bg-wrap">
+    <div class="bg-glow"></div>
+    <svg class="bg-disc" viewBox="0 0 280 280" aria-hidden="true">
+      <circle cx="140" cy="140" r="136" fill="none" stroke="#b48a4a" stroke-opacity=".32"/>
+      <circle cx="140" cy="140" r="126" fill="none" stroke="#b48a4a" stroke-opacity=".18"/>
+      <circle cx="140" cy="140" r="96" fill="none" stroke="#b48a4a" stroke-opacity=".12"/>
+      <g id="bagua-g"></g>
+    </svg>
+    <svg class="bg-taiji" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#e8dcc0"/>
+      <path d="M50 2a48 48 0 0 1 0 96 24 24 0 0 1 0-48 24 24 0 0 0 0-48z" fill="#1b2428"/>
+      <circle cx="50" cy="26" r="7" fill="#1b2428"/>
+      <circle cx="50" cy="74" r="7" fill="#e8dcc0"/>
+    </svg>
+  </div>
+  <div class="bg-step" id="bg-step"></div>
+  <div class="bg-sub">十年一运，先定四柱</div>
+</div>
 
 <section id="report" class="hide">
   <div class="eyebrow" id="rep-eyebrow">你的四柱</div>
@@ -9992,6 +10032,53 @@ return { YEAR_WEIGHT, MONTH_WEIGHT, DAY_WEIGHT, HOUR_WEIGHT, computeChenggu };
 var state = { gender: 'male', page: 'home' };
 var SEL = { y: 0, m: 0, d: 0, h: 0 };
 
+/* ---- 排盘动画：阴阳八卦盘 ---- */
+var BG_STEPS = ["起年柱", "定月令", "排日主", "落时柱", "合五行"];
+var bgTimer = null;
+
+function buildBagua() {
+  var g = document.getElementById("bagua-g");
+  if (!g || g.childNodes.length) return;
+  var TRI = [[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];
+  var out = "";
+  for (var i = 0; i < 8; i++) {
+    out += '<g transform="translate(140,140) rotate(' + (i * 45) + ') translate(0,-112)">';
+    for (var r = 0; r < 3; r++) {
+      var y = (r - 1) * 8;
+      if (TRI[i][2 - r]) {
+        out += '<rect x="-11" y="' + (y - 1.5) + '" width="22" height="3" rx="1.2" fill="#d9c49a"/>';
+      } else {
+        out += '<rect x="-11" y="' + (y - 1.5) + '" width="8.5" height="3" rx="1.2" fill="#d9c49a"/>';
+        out += '<rect x="2.5" y="' + (y - 1.5) + '" width="8.5" height="3" rx="1.2" fill="#d9c49a"/>';
+      }
+    }
+    out += "</g>";
+  }
+  g.innerHTML = out;
+}
+
+function startLoading() {
+  var box = document.getElementById("loading");
+  if (!box) return;
+  box.classList.remove("hide", "out");
+  var stepEl = document.getElementById("bg-step");
+  var k = 0;
+  if (stepEl) stepEl.textContent = BG_STEPS[0];
+  clearInterval(bgTimer);
+  bgTimer = setInterval(function () {
+    k++;
+    if (k < BG_STEPS.length && stepEl) stepEl.textContent = BG_STEPS[k];
+  }, 560);
+}
+
+function stopLoading() {
+  clearInterval(bgTimer);
+  var box = document.getElementById("loading");
+  if (!box) return;
+  box.classList.add("out");
+  setTimeout(function () { box.classList.add("hide"); box.classList.remove("out"); }, 600);
+}
+
 function go(p) {
   ['home', 'form', 'report'].forEach(function (id) {
     document.getElementById(id).classList.toggle('hide', id !== p);
@@ -10060,13 +10147,134 @@ function calc() {
     cg = window.BaziEngine.computeChenggu(hour === null ? { year: y, month: m, day: d } : { year: y, month: m, day: d, hour: hour });
   } catch (e) { cg = null; }
 
-  render(r, cg);
-  go('report');
+  startLoading();
+  setTimeout(function () {
+    try {
+      render(r, cg);
+      go("report");
+    } catch (e) {
+      var se = document.getElementById("bg-step");
+      if (se) se.textContent = "ERR: " + (e && e.message ? e.message : e);
+      return;
+    }
+    stopLoading();
+  }, 2900);
 }
 
 var WX_COLOR = { 金: '#c9a227', 木: '#5b8c3e', 水: '#3a6ea5', 火: '#b8493c', 土: '#9c7a4a' };
 
 function esc(s) { return String(s == null ? '' : s).replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }); }
+
+/* ---- 旺你的人 / 克你的人 ---- */
+var SS_LEAD = {
+  水: "水往低处走，你不爱抢，但心里什么都记着。",
+  木: "木往上长，你慢，但不是不动，只是要等自己想通。",
+  火: "火要有人看见才旺，你一个人憋着会自己熄。",
+  土: "土厚，你稳、能扛，但也容易把自己压住。",
+  金: "金硬，你有原则，不喜欢被含糊对待。"
+};
+var SS_HINT = {
+  正印: "印星在你盘里重，你习惯先求稳、再求好。",
+  偏印: "偏印在你盘里重，脑子转得快，也容易一个人想事情。",
+  正官: "官星在你盘里重，你对自己有要求，也容易被“应该”绑住。",
+  七杀: "七杀在你盘里重，压力就是你的燃料，但也容易把自己逼太狠。",
+  正财: "财星在你盘里重，你务实，看得到成本也看得到机会。",
+  偏财: "偏财在你盘里重，你对机会敏感，敢抓也敢放。",
+  食神: "食神在你盘里重，你松弛、会享受，也容易拖。",
+  伤官: "伤官在你盘里重，你不服管、有才华，也容易嘴上得罪人。",
+  比肩: "比肩在你盘里重，你独立，不爱麻烦别人。",
+  劫财: "劫财在你盘里重，你身边人来人往，钱也来得快去得快。"
+};
+var PEOPLE = {
+  水: {
+    w: [
+      ["说话硬、但会替你兜底的人", "你不好意思开口的时候，往往是这种人先开口。有他在，你不用一个人扛。"],
+      ["跟你一样慢的人", "不用你解释，你停下他也停下。他懂你不是懒，是还没想通。"],
+      ["有劲儿、愿意拽你一把的人", "你在原地转圈的时候，他能直接把你推出门。"],
+      ["不追问你、给你留余地的人", "你不喜欢被盘问。有人愿意先给你空间，你才肯自己开口。"]
+    ],
+    k: [
+      ["一直在催的人", "他越快你越乱。你身上那点水，被催着就散了。"],
+      ["非要你按他的规矩来的人", "你嘴上不争，心里早就关了门。这种关系耗神，不吵也累。"]
+    ]
+  },
+  木: {
+    w: [
+      ["给你养料、肯长期陪你磨的人", "你长得慢，但一旦扎下根就稳。这需要有人肯等你。"],
+      ["跟你一个方向、一起往前拱的人", "你不怕辛苦，怕的是一个人辛苦。同路人比老师管用。"],
+      ["愿意把台子给你的人", "你适合被看见。给你场合的人，比给你道理的人更旺你。"]
+    ],
+    k: [
+      ["一直在挑毛病的人", "你听不进批评不假，但被挑剔久了会钻牛角尖，长歪。"],
+      ["压着你、不许你动的人", "木头最怕被压着，压久了会断，不会绕。"]
+    ]
+  },
+  火: {
+    w: [
+      ["给你添柴、递机会的人", "你是烧出来的，不是磨出来的。"],
+      ["节奏跟你一样快的人", "你不用压低自己配合谁的时候，反而是最出活的。"],
+      ["能一句话把你拉回现实的人", "你容易上头。有人肯兜你这一下，是好事。"]
+    ],
+    k: [
+      ["总泼你冷水的人", "你的火不怕没柴，最怕被人一盆浇灭。"],
+      ["一味跟你讲道理、煞风景的人", "你不是不懂道理，你当时要的是那个情绪。道理对了，人凉了。"]
+    ]
+  },
+  土: {
+    w: [
+      ["愿意热一点靠近你的人", "你稳，也偏冷。有人主动递温度，你才活得动。"],
+      ["一样踏实、不催你的人", "两个慢的人凑一块，反而是最快的那种稳。"],
+      ["帮你把事情收口的人", "你开得起来，不一定收得住。有人替你收尾，你才腾得出手。"]
+    ],
+    k: [
+      ["一直推着你变的人", "你不是不肯变，你是要自己先想明白。被推着变，会僵。"],
+      ["嘴上说得好、实际飘着的人", "你认真，他不认真。这种落差最伤你。"]
+    ]
+  },
+  金: {
+    w: [
+      ["给你底、不跟你争的人", "你硬，需要一个软垫。有人兜底，你才敢亮。"],
+      ["跟你一样讲理的人", "跟你绕弯子的人你烦。直来直去的人，你反而放心。"],
+      ["能把你化开一点的人", "你太紧了。有个人能让你松一下，比什么都补。"]
+    ],
+    k: [
+      ["跟你硬碰硬的人", "两块铁撞一块，谁都不肯退，最后两边都伤。"],
+      ["不讲道理、只顾自己绕的人", "你受不了没规矩这件事。这种人一出现，你就绷住了。"]
+    ]
+  }
+};
+
+function shiShenCount(pillars) {
+  var m = {};
+  ["year", "month", "day", "hour"].forEach(function (k) {
+    var v = pillars[k];
+    if (!v) return;
+    if (v.shiShenGan) m[v.shiShenGan] = (m[v.shiShenGan] || 0) + 1;
+    (v.cangGan || []).forEach(function (g) {
+      if (g.shiShen) m[g.shiShen] = (m[g.shiShen] || 0) + 1;
+    });
+  });
+  return m;
+}
+
+function peopleCard(r) {
+  var dm = r.dayMaster;
+  var set = PEOPLE[dm.wuxing];
+  if (!set) return "";
+  var ss = shiShenCount(r.pillars);
+  var top = "", topN = 0;
+  for (var k in ss) { if (ss[k] > topN) { topN = ss[k]; top = k; } }
+  var lead = "你是<b>" + dm.gan + dm.wuxing + "</b>。" + (SS_LEAD[dm.wuxing] || "") +
+    (SS_HINT[top] ? " " + SS_HINT[top] : "");
+  function row(it, i) {
+    return '<div class="pp-row"><b>' + (i + 1) + "、" + esc(it[0]) + "</b><br>" + esc(it[1]) + "</div>";
+  }
+  return '<div class="card"><div class="card-h">旺你的人 · 克你的人</div>' +
+    '<div class="pp-lead">' + lead + "</div>" +
+    '<div class="pp-h">遇到这几种人，你会舒展</div>' + set.w.map(row).join("") +
+    '<div class="pp-h ke">这几种人，处久了你会累</div>' + set.k.map(row).join("") +
+    '<div class="note" style="margin-top:12px">这里说的“旺”和“克”是性格和节奏合不合，不是好人坏人。合得来的人让你舒展，合不来的让你消耗，两种都不算错。</div></div>';
+}
 
 function render(r, cg) {
   var p = r.pillars, dm = r.dayMaster, st = r.strength, gj = r.geju;
@@ -10097,6 +10305,9 @@ function render(r, cg) {
     '<div class="kv"><span class="k">格局</span><span class="v">' + esc(gj.geju || '未成格') + '</span></div>' +
     (fav ? '<div class="kv"><span class="k">喜用</span><span class="v">' + fav + '</span></div>' : '') +
     '<div class="note" style="margin-top:12px">' + esc(st.note || '') + '</div></div>');
+
+  // 2.5 旺你的人 / 克你的人
+  H.push(peopleCard(r));
 
   // 3. 五行
   var counts = r.wuxing.counts || {};
@@ -10180,6 +10391,7 @@ function render(r, cg) {
 }
 
 fillSelects();
+buildBagua();
 
 // 带参数可直接出盘（自测/分享用）：?y=1990&m=8&d=16&h=10&g=male
 (function auto() {
