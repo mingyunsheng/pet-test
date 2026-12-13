@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>你是什么动物 | 16 道题测出你的野生人格 v2</title>
+<!-- v2（2026-12-13）：新增第 5 维 L（独处）+ 新原型考拉 + 7 道题加「独处型」选项 -->
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: #f6efe6; color: #2c2320; line-height: 1.6;
+    min-height: 100vh; padding: 0; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { width: 100%; max-width: 430px; margin: 0 auto; min-height: 100vh; padding: 22px 20px 40px; display: flex; flex-direction: column; }
+  .hide { display: none !important; }
+
+  /* 首屏 */
+  #intro { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .kicker { font-size: 12px; letter-spacing: 3px; color: #a08a76; margin-bottom: 14px; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 14px; font-weight: 700; }
+  h1 em { font-style: normal; color: #c15b3c; }
+  .lead { font-size: 15px; color: #6b5b4e; margin: 0 0 26px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
+  .pill { font-size: 12px; padding: 5px 11px; border-radius: 999px; background: #fff; color: #8a7563; border: 1px solid #e8dccd; }
+  .btn {
+    display: block; width: 100%; border: none; border-radius: 14px; padding: 16px;
+    font-size: 17px; font-weight: 600; color: #fff; background: #c15b3c;
+    cursor: pointer; font-family: inherit; transition: transform .12s ease, opacity .12s;
+  }
+  .btn:active { transform: scale(.98); opacity: .9; }
+  .btn.ghost { background: #fff; color: #8a7563; border: 1px solid #e8dccd; font-weight: 500; font-size: 15px; }
+  .note { font-size: 12px; color: #a08a76; text-align: center; margin-top: 16px; }
+
+  /* 答题 */
+  #quiz { flex: 1; display: flex; flex-direction: column; }
+  .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+  .bar { flex: 1; height: 5px; border-radius: 99px; background: #e8dccd; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #c15b3c; border-radius: 99px; transition: width .3s ease; }
+  .count { font-size: 13px; color: #a08a76; font-variant-numeric: tabular-nums; }
+  .qnum { font-size: 12px; letter-spacing: 2px; color: #c15b3c; margin-bottom: 8px; }
+  .qtext { font-size: 22px; line-height: 1.45; font-weight: 600; margin: 0 0 28px; }
+  .opts { display: flex; flex-direction: column; gap: 12px; }
+  .opt {
+    text-align: left; width: 100%; padding: 16px 18px; border-radius: 14px;
+    border: 1.5px solid #e8dccd; background: #fff; color: #2c2320;
+    font-size: 15.5px; line-height: 1.5; font-family: inherit; cursor: pointer;
+    transition: all .14s ease; display: flex; gap: 12px; align-items: flex-start;
+  }
+  .opt:active { transform: scale(.99); }
+  .opt.sel { border-color: #c15b3c; background: #fdf3ee; }
+  .opt b { color: #c15b3c; font-weight: 600; flex: 0 0 auto; }
+
+  /* 结果 */
+  #result { flex: 1; }
+  .card { background: #fff; border-radius: 20px; padding: 26px 22px; box-shadow: 0 6px 24px rgba(80, 55, 30, .07); }
+  .emoji { font-size: 60px; line-height: 1; margin-bottom: 10px; }
+  .rtag { font-size: 12px; letter-spacing: 2px; color: #a08a76; }
+  .rname { font-size: 27px; font-weight: 700; margin: 4px 0 6px; }
+  .rline { font-size: 15px; color: #6b5b4e; margin: 0 0 20px; }
+  .divider { height: 1px; background: #f0e6d9; margin: 20px 0; }
+  .sec-t { font-size: 12px; letter-spacing: 2px; color: #a08a76; margin-bottom: 10px; }
+  .traits { margin: 0; padding: 0; list-style: none; }
+  .traits li { position: relative; padding-left: 20px; margin-bottom: 9px; font-size: 15px; }
+  .traits li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #c15b3c; }
+  .para { font-size: 15px; color: #4a3e35; margin: 0 0 10px; }
+  .pair { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f6efe6; color: #6b5b4e; }
+  .chip.ok { background: #eaf4ec; color: #3f7a4d; }
+  .chip.bad { background: #fbeceb; color: #a4483c; }
+  .foot { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .save-tip { font-size: 12px; color: #a08a76; text-align: center; margin-top: 14px; line-height: 1.7; }
+  @media (max-width: 360px) { h1 { font-size: 26px; } .qtext { font-size: 20px; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section id="intro">
+    <div class="kicker">野 生 人 格 测 试</div>
+    <h1>你是什么<em>动物</em></h1>
+    <p class="lead">16 道生活题，没有标准答案。<br>选你第一反应会做的那件事，别选你觉得「应该」做的。</p>
+    <div class="meta">
+      <span class="pill">16 题</span>
+      <span class="pill">约 2 分钟</span>
+      <span class="pill">8 种野生人格</span>
+    </div>
+    <button class="btn" id="startBtn">开始测</button>
+    <p class="note">测完给你一张结果卡，可以截图保存</p>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="topbar">
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="count" id="count">1/16</div>
+    </div>
+    <div class="qnum" id="qnum">01</div>
+    <h2 class="qtext" id="qtext">题目</h2>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <div class="emoji" id="rEmoji">🐺</div>
+      <div class="rtag">你 是</div>
+      <div class="rname" id="rName">狼</div>
+      <p class="rline" id="rLine">标签</p>
+      <div class="divider"></div>
+      <div class="sec-t">你身上最明显的三件事</div>
+      <ul class="traits" id="rTraits"></ul>
+      <div class="divider"></div>
+      <div class="sec-t">别人眼里的你</div>
+      <p class="para" id="rOthers">…</p>
+      <div class="divider"></div>
+      <div class="sec-t">和谁最合、和谁最容易吵</div>
+      <div class="pair" id="rPair"></div>
+      <div class="divider"></div>
+      <div class="sec-t">一句话给你</div>
+      <p class="para" id="rAdvice">…</p>
+    </div>
+    <div class="foot">
+      <button class="btn ghost" id="againBtn">再测一次</button>
+    </div>
+    <p class="save-tip">长按这张卡 → 保存图片<br>发给那个最像你结果的人</p>
+  </section>
+
+</div>
+
+<script>
+// 维度：S 社交 / A 冒险 / O 秩序 / E 共情
+var QUIZ = [
+  { q: "周末突然空出一整天，你最想", o: [
+    { t: "约人出门，去哪儿不重要", s: { S: 2, E: 1 } },
+    { t: "在家把攒着的事一件件收掉", s: { O: 2 } },
+    { t: "去个没去过的地方，随便走走", s: { A: 2, S: 1 } },
+    { t: "什么都不干，在家躺着，谁也别叫我", s: { L: 3 } }
+  ]},
+  { q: "走进一个一个人都不认识的聚会", o: [
+    { t: "主动找人聊，反正都一样尴尬", s: { S: 2, A: 1 } },
+    { t: "找个角落站着，先看一圈", s: { O: 1, E: 1 } },
+    { t: "找到那个看起来最像自己的人", s: { E: 2 } }
+  ]},
+  { q: "朋友临时说要改约", o: [
+    { t: "正好，我本来还有别的事", s: { O: 2 } },
+    { t: "行吧，那重新约个时间", s: { E: 2 } },
+    { t: "有点扫兴，下次我也不留那么满了", s: { A: 2 } }
+  ]},
+  { q: "你手机相册里最多的是", o: [
+    { t: "和别人的合照、聊天截图", s: { S: 2, E: 1 } },
+    { t: "路上随手拍的天、云、街", s: { A: 2 } },
+    { t: "资料、备忘、要用的东西", s: { O: 2 } }
+  ]},
+  { q: "排队排了半小时，才发现排错队", o: [
+    { t: "换队，骂一句就完了", s: { A: 2 } },
+    { t: "都排这么久了，先排完这个再说", s: { O: 2, E: 1 } },
+    { t: "拉个人问一下到底哪队才是对的", s: { S: 2, E: 1 } }
+  ]},
+  { q: "半夜三点睡不着，你在", o: [
+    { t: "爬起来干点正事", s: { O: 2 } },
+    { t: "翻聊天记录，想某个人", s: { E: 2 } },
+    { t: "想明天/下个月要去哪儿", s: { A: 2, S: 1 } },
+    { t: "继续躺着，醒了就醒了", s: { L: 2, A: 1 } }
+  ]},
+  { q: "老板说「这个东西下周给我」", o: [
+    { t: "当天就列个计划", s: { O: 2 } },
+    { t: "先放几天，最后两晚搞定", s: { A: 2 } },
+    { t: "先问问别人都是怎么做的", s: { S: 2, E: 1 } }
+  ]},
+  { q: "有人当面说你这件事做错了", o: [
+    { t: "先听他说完，再想对不对", s: { O: 2, E: 1 } },
+    { t: "当场把话说清楚", s: { A: 2 } },
+    { t: "心里不舒服，嘴上说没事", s: { E: 2 } }
+  ]},
+  { q: "到了一个陌生城市，你先去哪儿", o: [
+    { t: "找本地人问，哪家好吃", s: { S: 2, E: 1 } },
+    { t: "往地图边上走，看看没标的地方", s: { A: 2 } },
+    { t: "先把住的地方收拾好、路线理清", s: { O: 2 } },
+    { t: "先不出门，在住处待着，什么时候想动再说", s: { L: 2, A: 1 } }
+  ]},
+  { q: "你住的地方通常", o: [
+    { t: "东西都在固定位置", s: { O: 2 } },
+    { t: "看着乱，但我知道什么在哪", s: { A: 1, E: 1 } },
+    { t: "经常有人来，得能坐得下人", s: { S: 2 } },
+    { t: "自己待着舒服，乱一点也没人管", s: { L: 2, A: 1 } }
+  ]},
+  { q: "朋友失恋了来找你", o: [
+    { t: "先陪他坐着，不说话也行", s: { E: 2 } },
+    { t: "帮他一条条分析到底哪儿出了问题", s: { O: 2 } },
+    { t: "拉他出去，喝一顿、走一圈", s: { S: 2, A: 1 } }
+  ]},
+  { q: "只能选一个，你要", o: [
+    { t: "一个红包", s: { O: 2 } },
+    { t: "一句真心的夸", s: { E: 2 } },
+    { t: "两个我都要", s: { S: 2 } },
+    { t: "一个人待着，什么都不要", s: { L: 3 } }
+  ]},
+  { q: "突然放一周假，你会", o: [
+    { t: "背上包就走，去哪到了再说", s: { A: 2, S: 1 } },
+    { t: "把家里该修的、该扔的全处理了", s: { O: 2 } },
+    { t: "见那些一直说「改天」的人", s: { S: 2, E: 1 } },
+    { t: "哪儿也不去，在家窝一周", s: { L: 3 } }
+  ]},
+  { q: "你更怕哪一种", o: [
+    { t: "一辈子就这样过完了", s: { A: 2 } },
+    { t: "身边的人一个一个走掉", s: { E: 2 } },
+    { t: "事情失控，计划全被打乱", s: { O: 2 } }
+  ]},
+  { q: "群里有人发起周末集体活动", o: [
+    { t: "第一个回「我去」", s: { S: 2 } },
+    { t: "先看看都有谁去", s: { E: 1, O: 1 } },
+    { t: "我提议换个更好玩的", s: { A: 2, S: 1 } }
+  ]},
+  { q: "你觉得最舒服的时刻是", o: [
+    { t: "一堆人挤在一块，吵吵闹闹", s: { S: 2, E: 1 } },
+    { t: "一个人把一件事从0做完", s: { O: 2 } },
+    { t: "在路上，还不知道下一站是哪儿", s: { A: 2 } },
+    { t: "一个人在家，一天什么都没发生", s: { L: 3 } }
+  ]}
+];
+
+var TYPES = [
+  { key: "wolf", emoji: "🐺", name: "狼", line: "组队才敢野的那一个",
+    vec: { S: .225, A: .36, O: .135, E: .18, L: .10 },
+    traits: ["做决定快，后面再补课", "讨厌原地等，宁愿先动起来", "认人不认规矩"],
+    others: "那个每次问「去不去」，你都说「走」的人。散场的时候也是你最后一个走。",
+    good: ["狐狸", "狗"], bad: ["猫头鹰"],
+    advice: "你不是不怕，你是怕来不及。偶尔也让人替你扛一次。" },
+
+  { key: "cat", emoji: "🐈", name: "猫", line: "看着随便，其实心里有数",
+    vec: { S: .11, A: .138, O: .193, E: .11, L: .45 },
+    traits: ["不吵不闹，但底线很清楚", "自己的地方自己收拾，别人别动", "热情来得慢，走了就不回头"],
+    others: "那个不太好约，但约到了就很值的人。你不讨厌谁，你只是要留点自己的时间。",
+    good: ["猫头鹰", "鲸"], bad: ["狗"],
+    advice: "你把很多人挡在门外，其实有几个只是想进来坐坐。" },
+
+  { key: "dog", emoji: "🐕", name: "狗", line: "谁难过你都第一个到",
+    vec: { S: .333, A: .143, O: .095, E: .38, L: .05 },
+    traits: ["别人的情绪，你比他还先感觉到", "不太会算计，先信了再说", "心软，但记性也不差"],
+    others: "那个一有事就想找的人。你不一定帮得上，但你在，事情就没那么难。",
+    good: ["鲸", "松鼠"], bad: ["狐狸"],
+    advice: "你对谁都好，所以更要学会对谁不好。不是你欠所有人的。" },
+
+  { key: "fox", emoji: "🦊", name: "狐狸", line: "一眼看懂，懒得说破",
+    vec: { S: .195, A: .195, O: .065, E: .195, L: .35 },
+    traits: ["看人很准，但很少点破", "话不多，一句就够", "喜欢聪明人，讨厌装聪明的人"],
+    others: "那个好像什么都知道，但从不多嘴的人。你不冷，你只是懒得解释。",
+    good: ["狼", "猫"], bad: ["熊猫"],
+    advice: "你把话说一半，省了很多麻烦，也挡掉了很多靠近。" },
+
+  { key: "whale", emoji: "🐋", name: "鲸", line: "话不多，但句句在水底下",
+    vec: { S: .06, A: .10, O: .14, E: .30, L: .40 },
+    traits: ["能一个人待很久不难受", "感受深，但很少说出来", "愿意为一件很久以后的事熬着"],
+    others: "那个安静但有分量的人。你不爱热闹，可你在的场子，别人会踏实一点。",
+    good: ["狗", "猫"], bad: ["狼"],
+    advice: "你憋着的那些话，有人其实很想听一句。" },
+
+  { key: "owl", emoji: "🦉", name: "猫头鹰", line: "事情没想明白，你睡不着",
+    vec: { S: .07, A: .07, O: .42, E: .14, L: .30 },
+    traits: ["计划做得比谁都细", "不喜欢意外，也不喜欢别人临场改主意", "嘴上说随便，心里早排好了"],
+    others: "那个靠谱到让人放心的人。你不爱出风头，但很多事没你就乱套。",
+    good: ["松鼠", "猫"], bad: ["狼"],
+    advice: "计划是用来省力的，不是用来绑住你的。允许一次没准备好。" },
+
+  { key: "squirrel", emoji: "🐿️", name: "松鼠", line: "手里总得攥着点什么才安心",
+    vec: { S: .225, A: .075, O: .30, E: .15, L: .25 },
+    traits: ["什么都想提前备好一份", "爱张罗，也爱管细节", "心里慌的时候，就开始收拾东西"],
+    others: "那个总在操心的人。你嘴上抱怨，手却没停过。",
+    good: ["猫头鹰", "狗"], bad: ["鲸"],
+    advice: "不是所有事都要你备着。留一点空，别人才能进来帮你。" },
+
+  { key: "panda", emoji: "🐼", name: "熊猫", line: "什么都好，就是不太着急",
+    vec: { S: .163, A: .065, O: .098, E: .325, L: .35 },
+    traits: ["情绪稳，很少被激起来", "能等，也不怕慢", "对人是真包容，不是装的"],
+    others: "那个怎么都不会翻脸的人。跟你待着不累，因为你从不催。",
+    good: ["狗", "鲸"], bad: ["狐狸"],
+    advice: "你让了太多次。有些话说了也没关系，真的。" },
+
+  { key: "koala", emoji: "🐨", name: "考拉", line: "一个人待着，就是最好的安排",
+    vec: { S: .05, A: .30, O: .08, E: .15, L: .42 },
+    traits: ["一个人待一整天，一点也不难受", "什么都不干的时候，反而最像自己", "不是不想热闹，是真觉得没必要"],
+    others: "那个约不太出来、但约出来也挺好的人。你不需要谁在旁边，才能把日子过下去。",
+    good: ["鲸", "猫"], bad: ["狼", "松鼠"],
+    advice: "一个人也能过，这话是真的。但偶尔让人进来坐十分钟，也不算打扰。" }
+];
+
+var state = { i: 0, score: { S: 0, A: 0, O: 0, E: 0, L: 0 } };
+
+var $ = function (id) { return document.getElementById(id); };
+
+function show(id) {
+  ["intro", "quiz", "result"].forEach(function (k) { $(k).classList.add("hide"); });
+  $(id).classList.remove("hide");
+  window.scrollTo(0, 0);
+}
+
+function renderQ() {
+  var q = QUIZ[state.i];
+  $("count").textContent = (state.i + 1) + "/" + QUIZ.length;
+  $("barFill").style.width = (state.i / QUIZ.length * 100) + "%";
+  $("qnum").textContent = state.i + 1 < 10 ? "0" + (state.i + 1) : String(state.i + 1);
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function (opt) {
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<b>·</b><span></span>';
+    b.querySelector("span").textContent = opt.t;
+    b.addEventListener("click", function () {
+      b.classList.add("sel");
+      Object.keys(opt.s).forEach(function (k) { state.score[k] += opt.s[k]; });
+      setTimeout(function () {
+        state.i++;
+        if (state.i >= QUIZ.length) { calc(); } else { renderQ(); }
+      }, 170);
+    });
+    box.appendChild(b);
+  });
+}
+
+function calc() {
+  var total = state.score.S + state.score.A + state.score.O + state.score.E + state.score.L || 1;
+  var mine = { S: state.score.S / total, A: state.score.A / total, O: state.score.O / total, E: state.score.E / total, L: state.score.L / total };
+  var best = null, bestD = 1e9;
+  TYPES.forEach(function (t) {
+    var d = 0;
+    ["S", "A", "O", "E", "L"].forEach(function (k) { d += Math.pow(mine[k] - t.vec[k], 2); });
+    if (d < bestD) { bestD = d; best = t; }
+  });
+  renderResult(best);
+}
+
+function renderResult(t) {
+  $("rEmoji").textContent = t.emoji;
+  $("rName").textContent = t.name;
+  $("rLine").textContent = t.line;
+  var ul = $("rTraits");
+  ul.innerHTML = "";
+  t.traits.forEach(function (x) {
+    var li = document.createElement("li");
+    li.textContent = x;
+    ul.appendChild(li);
+  });
+  $("rOthers").textContent = t.others;
+  var pair = $("rPair");
+  pair.innerHTML = "";
+  t.good.forEach(function (x) {
+    var s = document.createElement("span");
+    s.className = "chip ok";
+    s.textContent = "合拍 " + x;
+    pair.appendChild(s);
+  });
+  t.bad.forEach(function (x) {
+    var s = document.createElement("span");
+    s.className = "chip bad";
+    s.textContent = "容易吵 " + x;
+    pair.appendChild(s);
+  });
+  $("rAdvice").textContent = t.advice;
+  show("result");
+}
+
+$("startBtn").addEventListener("click", function () {
+  state = { i: 0, score: { S: 0, A: 0, O: 0, E: 0, L: 0 } };
+  renderQ();
+  show("quiz");
+});
+$("againBtn").addEventListener("click", function () {
+  state = { i: 0, score: { S: 0, A: 0, O: 0, E: 0, L: 0 } };
+  show("intro");
+});
+
+// 调试用：?demo=result 直接看结果页、?demo=quiz 直接看第一题（给做页面的人验版式）
+var _mk = location.search.match(/type=([a-z]+)/);
+if (location.search.indexOf("demo=result") > -1) { renderResult(_mk ? (TYPES.filter(function (t) { return t.key === _mk[1]; })[0] || TYPES[0]) : TYPES[0]); }
+if (location.search.indexOf("demo=quiz") > -1) { renderQ(); show("quiz"); }
+if (location.search.indexOf("dbg=1") > -1) {
+  var ap = document.querySelector(".app");
+  document.title = "CW=" + document.documentElement.clientWidth + " APP=" + ap.offsetWidth + " BODY=" + document.body.clientWidth;
+}
+</script>
+</body>
+</html>
