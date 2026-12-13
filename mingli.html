@@ -75,6 +75,13 @@
   .adv{margin:8px 0 0}
   .adv li{margin:0 0 9px;padding-left:18px;position:relative;font-size:15px;line-height:1.65;color:#cfc4e0}
   .adv li:before{content:"·";position:absolute;left:5px;top:-2px;color:#a95f43;font-size:20px;font-weight:700}
+  .tl{padding:14px 0;border-bottom:1px solid #262135}
+  .tl:last-child{border-bottom:none}
+  .tp{font-size:11.5px;color:#8d86a8;letter-spacing:.14em;margin-bottom:5px}
+  .tn{font-size:17px;font-weight:600;margin-bottom:4px}
+  .tn i{font-style:normal;font-size:12px;color:#d9a373;margin-left:8px;font-weight:500}
+  .tk{font-size:13px;color:#a79fc0;margin-bottom:6px}
+  .tt{font-size:14.5px;color:#b9b1cf;line-height:1.7}
   .share{margin-top:18px;padding:13px;border-radius:14px;border:1px dashed #3f3757;background:#171420;color:#8d86a8;font-size:13px;text-align:center;line-height:1.7}
   .disclaimer{font-size:11.5px;color:#5d5773;line-height:1.8;margin-top:24px;text-align:center}
 </style>
@@ -535,8 +542,8 @@ function renderHome(){
   return `
   <div class="hero">
     <div class="kicker">三 分 钟 玄 学</div>
-    <h2>你这份报告，<br>连<em>他</em>一起看</h2>
-    <p>填你自己的生日，出一份：星座、生命数字、今天该小心什么。<br>再填一个人的，就多一份「你们俩」——合不合、哪里最像、哪里最容易吵。</p>
+    <h2>先算你自己，<br>想的话再算<em>你们</em></h2>
+    <p>填你自己的生日，出一份：星座、生命数字、今天该小心什么。<br>想的话，再填一个你在意的人，多一段「你们俩」。</p>
   </div>
 
   <div class="block">
@@ -550,7 +557,8 @@ function renderHome(){
   </div>
 
   <div class="block">
-    <div class="ttl">第二步 · 他（可选，不填就只算你自己）</div>
+    <div class="ttl">第二步 · 你在意的人（可选）</div>
+    <p class="hint" style="margin:0 0 10px">不填也行——只算你自己。填了就多一段：你们配不配、哪里最像、哪里最容易吵。</p>
     <div class="row">
       <select id="oy" style="flex:1.4"><option value="">不知道</option>${yearOpts()}</select>
       <select id="om"><option value="">月</option>${MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('')}</select>
@@ -563,6 +571,12 @@ function renderHome(){
         ${SIGNS.map(s=>'<option value="'+s.name+'">'+s.name+'</option>').join('')}
       </select>
     </div>
+  </div>
+
+  <div class="block">
+    <div class="ttl">第三步 · 想问一件事吗（可选）</div>
+    <input type="text" id="tq" placeholder="比如：这工作要不要辞" maxlength="40">
+    <p class="hint">填了就抽三张牌（过去 / 现在 / 未来）；不填就不抽，报告里没这一段。</p>
   </div>
 
   <button class="btn" id="go">生成我的报告</button>
@@ -651,6 +665,20 @@ function renderReport(){
     </div>`
   }
 
+  if (r.tarot) {
+    html += `
+    <div class="c">
+      <div class="head"><span class="lab">三 张 牌</span><span class="sc">${esc(r.tarot.meta.question)}</span></div>
+      ${r.tarot.cards.map(c=>`
+        <div class="tl">
+          <div class="tp">${esc(c.position)}</div>
+          <div class="tn">${esc(c.name)}<i>${esc(c.orientation)}</i></div>
+          <div class="tk">${esc(c.keyword)}</div>
+          <div class="tt">${esc(c.text)}</div>
+        </div>`).join('')}
+    </div>`
+  }
+
   html += `
     <div class="share">长按屏幕 → 存成图片 · 发给那个也被算的人</div>
     <button class="btn ghost" data-again style="margin-top:14px">重新算一份</button>
@@ -708,7 +736,10 @@ document.addEventListener('click', (e) => {
         }
       }
 
-      state.report = { me, meNum, pair, date: todayStr() }
+      const q = document.getElementById('tq').value.trim()
+      let tarot = null
+      if (q) { try { tarot = computeTarot({ mode: 'three', question: q }) } catch (e) {} }
+      state.report = { me, meNum, pair, tarot, date: todayStr() }
       state.page = 'report'
       render()
     } catch (err){ showErr(err.message || '算不出来，换个日期试试') }
