@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12101a">
+<title>命里那点事 · 星座 · 生命数字 · 塔罗</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:#12101a;color:#ece8f5;min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.65;
+    background-image:radial-gradient(ellipse 80% 50% at 50% 0%,#241d33 0%,#12101a 55%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px 60px}
+  .bar{display:flex;align-items:center;gap:10px;padding:20px 0 6px;min-height:56px}
+  .bar h1{font-size:17px;font-weight:600;margin:0;letter-spacing:.06em;color:#cfc8e4}
+  .backbar{
+    width:38px;height:38px;flex:0 0 auto;border-radius:50%;
+    border:1px solid #3a3350;background:#1a1726;color:#cfc8e4;
+    font-size:19px;line-height:1;cursor:pointer;transition:all .15s;
+    display:flex;align-items:center;justify-content:center;padding:0;padding-bottom:2px;
+  }
+  .backbar:active{background:#241f34;transform:scale(.94)}
+  .hide{display:none!important}
+
+  /* home */
+  .hero{padding:34px 2px 26px}
+  .hero .kicker{font-size:12px;letter-spacing:.34em;color:#7d7595;margin-bottom:14px}
+  .hero h2{font-size:31px;line-height:1.25;margin:0 0 14px;font-weight:800;letter-spacing:.01em}
+  .hero h2 em{font-style:normal;color:#d9a373}
+  .hero p{margin:0;color:#9a92b4;font-size:14.5px}
+  .cards{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+  .card{
+    display:flex;align-items:center;gap:15px;padding:18px 18px;border-radius:18px;
+    background:linear-gradient(145deg,#1e1a2b,#181522);border:1px solid #2c2741;
+    cursor:pointer;transition:all .16s;text-align:left;width:100%;color:inherit;font-family:inherit;
+  }
+  .card:active{transform:scale(.985);border-color:#4a3f66}
+  .card .ico{width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#241f34}
+  .card b{display:block;font-size:16.5px;font-weight:600;margin-bottom:2px}
+  .card span{display:block;font-size:13px;color:#8d86a8;line-height:1.5}
+  .foot{margin-top:38px;text-align:center;font-size:11.5px;color:#5d5773;line-height:1.8}
+
+  /* form */
+  .form{background:#1a1726;border:1px solid #2c2741;border-radius:18px;padding:20px 18px;margin-top:12px}
+  .form label{display:block;font-size:13px;color:#9a92b4;margin:0 0 8px;letter-spacing:.05em}
+  .form label:not(:first-child){margin-top:18px}
+  .row{display:flex;gap:10px}
+  select,input[type=text]{
+    width:100%;padding:13px 14px;border-radius:12px;border:1px solid #332d47;
+    background:#221d31;color:#ece8f5;font-size:16px;font-family:inherit;outline:none;
+    appearance:none;-webkit-appearance:none;
+  }
+  select:focus,input:focus{border-color:#6f5f9e}
+  .btn{
+    display:block;width:100%;margin-top:22px;padding:16px;border-radius:14px;border:none;
+    background:linear-gradient(135deg,#c9805c,#a95f43);color:#fff;font-size:16.5px;font-weight:600;
+    font-family:inherit;cursor:pointer;letter-spacing:.04em;transition:all .15s;
+  }
+  .btn:active{transform:scale(.985);filter:brightness(.94)}
+  .btn.ghost{background:none;border:1px solid #3a3350;color:#a79fc0;font-weight:500}
+  .err{color:#e07070;font-size:13.5px;margin-top:14px;line-height:1.6}
+
+  /* result */
+  .result{margin-top:16px;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card-res{background:#1a1726;border:1px solid #2c2741;border-radius:20px;padding:24px 20px;margin-bottom:14px}
+  .sig{
+    font-size:30px;font-weight:800;margin:0 0 4px;letter-spacing:.02em;
+  }
+  .subl{font-size:13px;color:#8d86a8;letter-spacing:.08em}
+  .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12.5px;padding:5px 11px;border-radius:20px;background:#241f34;color:#b3aacd;border:1px solid #322b47}
+  .tag.gold{color:#e0b184;border-color:#4a382b;background:#241d1a}
+  .tag.green{color:#8fcfa8;border-color:#254635;background:#182420}
+  .tag.red{color:#e09a9a;border-color:#4a2b2b;background:#241818}
+  h3.sec{font-size:13px;color:#8d86a8;letter-spacing:.14em;margin:26px 0 12px;font-weight:500}
+  .pinset li{margin:0 0 11px;padding-left:18px;position:relative;font-size:15.5px;line-height:1.6}
+  .pinset li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#a95f43}
+  .pinset{list-style:none;padding:0;margin:0}
+  .quote{margin:22px 0 0;padding:16px 18px;border-left:2px solid #a95f43;background:#1e1a29;border-radius:0 12px 12px 0;color:#cfc4e0;font-size:15px;line-height:1.7}
+  .big{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px}
+  .big .n{font-size:54px;font-weight:800;line-height:1;color:#e0b184;letter-spacing:-.02em}
+  .big .u{font-size:13px;color:#8d86a8;letter-spacing:.1em}
+  .tone{font-size:15px;color:#cfc4e0;line-height:1.75}
+  .dimrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .dim{flex:1 1 120px;background:#221d31;border-radius:12px;padding:10px 12px;min-width:0}
+  .dim i{display:block;font-style:normal;font-size:11.5px;color:#8d86a8;letter-spacing:.08em;margin-bottom:3px}
+  .dim b{font-size:14.5px;color:#e4dcef;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .disclaimer{font-size:11.5px;color:#5d5773;line-height:1.8;margin-top:26px;text-align:center}
+  .cardline{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #262135}
+  .cardline:last-child{border-bottom:none}
+  .cardline .pos{flex:0 0 52px;font-size:12px;color:#8d86a8;letter-spacing:.1em;padding-top:3px}
+  .cardline .body{flex:1;min-width:0}
+  .cardline .nm{font-size:16.5px;font-weight:600;margin-bottom:4px}
+  .cardline .nm i{font-style:normal;font-size:12px;color:#d9a373;margin-left:8px;font-weight:500}
+  .cardline .kw{font-size:13px;color:#a79fc0;margin-bottom:6px}
+  .cardline .tx{font-size:14px;color:#b9b1cf;line-height:1.7}
+  .share{
+    margin-top:20px;padding:13px;border-radius:14px;border:1px dashed #3f3757;
+    background:#171420;color:#8d86a8;font-size:13px;text-align:center;line-height:1.7;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <button class="backbar hide" id="back">←</button>
+    <h1>命里那点事</h1>
+  </div>
+  <main id="view"></main>
+  <p class="foot">三样东西都不改你的命，只是给你一面镜子。<br>结果仅供娱乐，重大决定请信自己。</p>
+</div>
+<script>
+const __star = (() => {
+// lib/engine/star.js — 星座引擎（太阳历区间，确定性）+ 当日娱乐向基调（日期哈希确定）。
+
+function todayYmd() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** 星座区间：[起始月, 起始日, 结束月, 结束日]（太阳历，跨年段归入前一段尾部）。 */
+const SIGNS = [
+    { name: '白羊座', element: '火象', planet: '火星', range: [3, 21, 4, 19], keywords: '热血、开拓、直来直往', compatible: '狮子、射手、天秤' },
+    { name: '金牛座', element: '土象', planet: '金星', range: [4, 20, 5, 20], keywords: '沉稳、务实、惜物恋旧', compatible: '处女、摩羯、巨蟹' },
+    { name: '双子座', element: '风象', planet: '水星', range: [5, 21, 6, 21], keywords: '灵动、好奇、能言善变', compatible: '天秤、水瓶、白羊' },
+    { name: '巨蟹座', element: '水象', planet: '月亮', range: [6, 22, 7, 22], keywords: '顾家、念旧、外柔内韧', compatible: '天蝎、双鱼、金牛' },
+    { name: '狮子座', element: '火象', planet: '太阳', range: [7, 23, 8, 22], keywords: '大方、自信、天生舞台感', compatible: '白羊、射手、天秤' },
+    { name: '处女座', element: '土象', planet: '水星', range: [8, 23, 9, 22], keywords: '细致、挑剔、完美主义', compatible: '金牛、摩羯、巨蟹' },
+    { name: '天秤座', element: '风象', planet: '金星', range: [9, 23, 10, 23], keywords: '优雅、权衡、社交高手', compatible: '双子、水瓶、狮子' },
+    { name: '天蝎座', element: '水象', planet: '冥王星', range: [10, 24, 11, 22], keywords: '深挚、洞察、爱憎分明', compatible: '巨蟹、双鱼、处女' },
+    { name: '射手座', element: '火象', planet: '木星', range: [11, 23, 12, 21], keywords: '乐观、自由、远方体质', compatible: '白羊、狮子、水瓶' },
+    { name: '摩羯座', element: '土象', planet: '土星', range: [12, 22, 1, 19], keywords: '自律、坚忍、大器晚成', compatible: '金牛、处女、天蝎' },
+    { name: '水瓶座', element: '风象', planet: '天王星', range: [1, 20, 2, 18], keywords: '独立、前卫、脑洞担当', compatible: '双子、天秤、射手' },
+    { name: '双鱼座', element: '水象', planet: '海王星', range: [2, 19, 3, 20], keywords: '温柔、共情、浪漫滤镜', compatible: '巨蟹、天蝎、金牛' },
+];
+
+/** 日期 → 星座（区间含起止日；跨年段如摩羯 12/22–1/19 由两端分别匹配）。 */
+function signOfDate(month, day) {
+    for (const s of SIGNS) {
+        const [m1, d1, m2, d2] = s.range;
+        if ((month === m1 && day >= d1) || (month === m2 && day <= d2)) {
+            return s;
+        }
+    }
+    return null;
+}
+
+/** 日期哈希（同日同结果；Math.imul 保证 32 位乘法不丢精度）。 */
+function daySeed(y, m, d, salt) {
+    let x = ((y * 73856093) ^ (m * 19349663) ^ (d * 83492791) ^ Math.imul(salt, 2654435761)) >>> 0;
+    x = Math.imul(x ^ (x >>> 13), 0x5bd1e995);
+    return (x ^ (x >>> 15)) >>> 0;
+}
+
+const COLORS = ['晨雾白', '海盐蓝', '苔原绿', '落日橘', '琥珀黄', '黛蓝', '藕荷粉', '石墨灰', '橄榄绿', '雾紫'];
+const TONE_TEXT = {
+    5: '势头极好，主动出击。',
+    4: '顺风缓行，乘势而为。',
+    3: '平顺持中，稳字当头。',
+    2: '略有阻滞，慢即是快。',
+    1: '宜静宜守，养精蓄锐。',
+};
+
+/** 星座 + 当日基调（娱乐向，确定性：同日同星座同结果）。 */
+function computeStar(dateStr) {
+    const ymd = typeof dateStr === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateStr.trim()) ? dateStr.trim() : todayYmd();
+    const [y, m, d] = ymd.split('-').map(Number);
+    const sign = signOfDate(m, d);
+    if (!sign) throw new Error(`无法识别星座：${ymd}`);
+    const dims = ['事业', '感情', '财运', '健康'].map((k, i) => ({
+        name: k,
+        stars: (daySeed(y, m, d, i + 1) % 5) + 1,
+        text: TONE_TEXT[(daySeed(y, m, d, i + 1) % 5) + 1],
+    }));
+    return {
+        meta: { date: ymd },
+        sign: {
+            name: sign.name, element: sign.element, planet: sign.planet,
+            keywords: sign.keywords, compatible: sign.compatible,
+            range: `${sign.range[0]}月${sign.range[1]}日–${sign.range[2]}月${sign.range[3]}日`,
+        },
+        daily: {
+            tone: TONE_TEXT[(daySeed(y, m, d, 9) % 5) + 1],
+            dims,
+            luckyColor: COLORS[daySeed(y, m, d, 10) % COLORS.length],
+            luckyNumber: (daySeed(y, m, d, 11) % 9) + 1,
+        },
+        disclaimer: '星座档案为静态天文口径；当日基调为日期哈希确定性生成（同日同结果），纯娱乐向。',
+    };
+}
+
+return { SIGNS, signOfDate, computeStar };
+})();
+
+const __numerology = (() => {
+// lib/engine/numerology.js — 生命数字确定性引擎（西方数字学通行口径，纯本地）。
+// 只用出生日期：生命路径数（Life Path）/ 生日数 / 态度数，11/22/33 为主数（通行保留规则）。
+// 数义为白话自撰（西方数字学通行框架），不含任何命定断言。
+
+const MASTER = new Set([11, 22, 33]);
+
+/** 反复逐位求和，最终保留主数 11/22/33（通行规则）。 */
+function reduceNumber(n) {
+    while (n > 9 && !MASTER.has(n)) {
+        n = String(n).split('').reduce((s, d) => s + Number(d), 0);
+    }
+    return n;
+}
+
+/** 数义白话表（自撰，西方数字学通行框架）。 */
+const NUMBER_MEANING = {
+    1: '独立开创：起头快、主见强，课题是「不服管」与孤军作战。',
+    2: '协和共感：擅长搭桥与陪伴，课题是过度迁就、怕冲突。',
+    3: '表达创造：会说话、有灵感，课题是三分钟热度与情绪化。',
+    4: '稳健筑基：可靠、讲秩序，课题是固执与不敢冒险。',
+    5: '自由探索：适应力强、爱新鲜，课题是散漫与不肯承诺。',
+    6: '承担照料：顾家、有责任感，课题是管得太宽、牺牲感。',
+    7: '深究内省：爱琢磨底层逻辑，课题是疏离与想太多。',
+    8: '掌局务实：能把事做大做实，课题是把一切换成算账。',
+    9: '包容利他：格局大、有同理心，课题是边界感与放下过去。',
+    11: '灵性直觉（主数）：高敏感的天线人，课题是情绪过载与自我怀疑。',
+    22: '实干家（主数）：能把大蓝图落成实物，课题是压力过大与自我苛求。',
+    33: '大爱照料者（主数）：利他的天花板，课题是替所有人活、忘了自己。',
+};
+
+/**
+ * 生命数字主函数。
+ * @param {{ year:number, month:number, day:number }} input
+ */
+function computeNumerology(input) {
+    const { year, month, day } = input ?? {};
+    if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)
+        || month < 1 || month > 12 || day < 1 || day > 31
+        || year < 1 || year > 9999) {
+        throw new Error('缺少必要输入：year/month/day（出生年月日，公历）——按插件纪律应向用户询问，不要代填。');
+    }
+    // 日期真实性校验（大小月/闰年），不给 2 月 30 日这类日期出数。
+    const MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    if (day > MDAYS[month - 1] + (month === 2 && leap ? 1 : 0)) {
+        throw new Error(`非法日期：${year}-${month}-${day} 不是真实存在的公历日期——请核对后重试`);
+    }
+    const digits = String(year) + String(month).padStart(2, '0') + String(day).padStart(2, '0');
+    const digitSum = digits.split('').reduce((s, d) => s + Number(d), 0);
+
+    const lifePath = reduceNumber(digitSum);
+    const birthday = reduceNumber(day);
+    const attitude = reduceNumber(month + day);
+
+    const pack = (name, n, formula) => ({
+        name, number: n, master: MASTER.has(n),
+        meaning: NUMBER_MEANING[n] ?? `数字 ${n}（通行表外）`,
+        formula,
+    });
+
+    return {
+        meta: { birth: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}` },
+        numbers: [
+            pack('生命路径数', lifePath, `全生日位数字之和（${digitSum}）归约`),
+            pack('生日数', birthday, `出生日 ${day} 归约`),
+            pack('态度数', attitude, `月 ${month} + 日 ${day} 归约`),
+        ],
+        notes: [
+            '生命数字是西方数字学（Numerology）体系，与八字/紫微完全不同口径，两套结论不可互相印证。',
+            '数字义为白话自撰（通行框架），描述的是倾向与课题，不是命运判决。',
+        ],
+        sources: [
+            '数与归约规则：西方数字学通行口径（11/22/33 主数保留）',
+            '数义文本：白话自撰',
+        ],
+        disclaimer: '生命数字属娱乐向的西方民俗体系，不构成性格测评或决策依据，仅供娱乐。',
+    };
+}
+
+return { reduceNumber, NUMBER_MEANING, computeNumerology };
+})();
+
+const __tarot = (() => {
+// lib/engine/tarot.js — 塔罗确定性引擎：每日一牌 + 1/3/5 牌阵。
+// 抽牌为日期/问题哈希确定性映射（同输入同牌同正逆位，可复现）；解读语料为通行 RWS 释义（白话提炼）。
+//
+// v0.4.0 起从「仅 22 大阿卡纳」补全为「78 全牌」：新增 56 小阿卡纳（权杖/圣杯/宝剑/星币 × 14），
+// 并支持 1/3/5 牌阵（原仅 daily/three）。牌阵为确定性抽牌，非随机、非模型编。
+
+/** 22 大阿卡纳：编号、名、正位关键词、逆位关键词、一句白话。 */
+const MAJOR_ARCANA = [
+    { num: 0, name: '愚者', up: '新开始、纯真、冒险', down: '鲁莽、缺乏计划', text: '一张白纸般的起点，关键在敢不敢迈出第一步。' },
+    { num: 1, name: '魔术师', up: '行动力、资源到位', down: '空有想法、心口不一', text: '工具都在手上，成事在专注与执行。' },
+    { num: 2, name: '女祭司', up: '直觉、内在智慧', down: '忽视直觉、秘密缠身', text: '答案在你没说出口的地方，先听自己。' },
+    { num: 3, name: '女皇', up: '丰饶、滋养、感官', down: '过度溺爱、停滞', text: '照顾好自己与身边人，果实自然会熟。' },
+    { num: 4, name: '皇帝', up: '秩序、掌控、边界', down: '僵化、独断', text: '把规则立清楚，局面就稳一半。' },
+    { num: 5, name: '教皇', up: '传统、指引、学习', down: '教条、被规则绑住', text: '找对老师或范式，少走弯路。' },
+    { num: 6, name: '恋人', up: '契合、选择、价值观', down: '失衡、犹豫不决', text: '面临选择时，跟着价值观走而非冲动。' },
+    { num: 7, name: '战车', up: '意志、推进、胜利', down: '失控、硬碰硬', text: '方向锁定后就全速前进，别恋战细节。' },
+    { num: 8, name: '力量', up: '温柔的坚持、耐心', down: '自我怀疑、内耗', text: '以柔克刚，稳住情绪就赢了一半。' },
+    { num: 9, name: '隐士', up: '内省、独处求索', down: '孤立、逃避', text: '退一步想清楚，比急着表态更有用。' },
+    { num: 10, name: '命运之轮', up: '转机、周期、顺势', down: '逆势硬扛、时运不济', text: '风口在变，识别周期比努力更值钱。' },
+    { num: 11, name: '正义', up: '权衡、因果、公平', down: '偏袒、逃避责任', text: '账要算平，责任要认领。' },
+    { num: 12, name: '倒吊人', up: '换视角、暂缓、沉淀', down: '无谓牺牲、僵住', text: '停下来换个角度看，卡点往往自己松开。' },
+    { num: 13, name: '死神', up: '结束与重生、断舍离', down: '拖住旧账、抗拒改变', text: '该收尾的收尾，腾出位置给新阶段。' },
+    { num: 14, name: '节制', up: '调和、适度、细水长流', down: '失衡、极端', text: '把两样东西调出配比，比全押一边聪明。' },
+    { num: 15, name: '恶魔', up: '欲望、诱惑、绑定', down: '松绑、挣脱', text: '看清是什么在拴着你，断开就是自由。' },
+    { num: 16, name: '高塔', up: '突变、旧结构崩塌', down: '惊魂未定、拖延崩塌', text: '塌下来的往往是本该拆的，趁机重建。' },
+    { num: 17, name: '星星', up: '希望、疗愈、远景', down: '信心低落、雾里看花', text: '灯还亮着，走慢点没关系。' },
+    { num: 18, name: '月亮', up: '潜意识、不安、迷雾', down: '迷雾散去、真相浮现', text: '看不清的事先别下结论，等雾散。' },
+    { num: 19, name: '太阳', up: '明朗、成功、活力', down: '过度乐观、黯淡', text: '坦荡行事，眼前就是好时候。' },
+    { num: 20, name: '审判', up: '复盘、觉醒、召唤', down: '自责、拒绝复盘', text: '把过去结清账，才能响应新召唤。' },
+    { num: 21, name: '世界', up: '完成、圆满、里程碑', down: '差临门一脚、烂尾', text: '收尾的仪式感要有，做完再开新局。' },
+];
+
+/**
+ * 56 小阿卡纳：四花色 × 14（Ace–10 + 侍从/骑士/王后/国王）。
+ * 花色：权杖(火·行动) / 圣杯(水·情感) / 宝剑(风·思维) / 星币(土·实务)。
+ * 每张：名、正位关键词、逆位关键词、一句白话。
+ */
+const MINOR_ARCANA = [
+    // ── 权杖 Wands（火）──
+    { num: 'W1', suit: '权杖', rank: 'Ace', name: '权杖Ace', up: '新契机、行动热情', down: '热情空转、半途而废', text: '一团火被点燃，先动起来比想清更重要。' },
+    { num: 'W2', suit: '权杖', rank: '2', name: '权杖2', up: '规划、权衡、两手准备', down: '犹豫、分心', text: '多个选项在手上，先把主次排好。' },
+    { num: 'W3', suit: '权杖', rank: '3', name: '权杖3', up: '起步、远见、扩张', down: '进度卡顿、原地踏步', text: '蓝图刚铺开，适合向外探路。' },
+    { num: 'W4', suit: '权杖', rank: '4', name: '权杖4', up: '稳固、庆祝、小成', down: '守成、怕变', text: '有了据点，别急着冲下一个。' },
+    { num: 'W5', suit: '权杖', rank: '5', name: '权杖5', up: '竞争、摩擦、对手', down: '内耗、两败', text: '有对手在逼你变强，看清是谁。' },
+    { num: 'W6', suit: '权杖', rank: '6', name: '权杖6', up: '胜利、被看见、领先', down: '昙花一现、盛名之累', text: '阶段性的赢，记得稳住别飘。' },
+    { num: 'W7', suit: '权杖', rank: '7', name: '权杖7', up: '防守、坚持立场', down: '寡不敌众、疲于应对', text: '守得住就守，守不住就换赛道。' },
+    { num: 'W8', suit: '权杖', rank: '8', name: '权杖8', up: '加速、多线并进', down: '忙乱、失控', text: '事情一下涌来，先抓最急的。' },
+    { num: 'W9', suit: '权杖', rank: '9', name: '权杖9', up: '戒备、经验、守住', down: '过度防御、紧绷', text: '打过仗的人最谨慎，但也别吓自己。' },
+    { num: 'W10', suit: '权杖', rank: '10', name: '权杖10', up: '重担、责任压身', down: '不堪重负、该卸', text: '扛太多了，分一些出去不是认输。' },
+    { num: 'WP', suit: '权杖', rank: '侍从', name: '权杖侍从', up: '火花、初学、跃跃欲试', down: '三分钟热度', text: '一个主意刚冒头，适合去试水。' },
+    { num: 'WK', suit: '权杖', rank: '骑士', name: '权杖骑士', up: '冲劲、行动派、外向', down: '鲁莽、虎头蛇尾', text: '说干就干的那类人， momentum 就是优势。' },
+    { num: 'WQ', suit: '权杖', rank: '王后', name: '权杖王后', up: '热情、自信、感染人', down: '情绪化、控制欲', text: '由内而外的笃定，能点燃周围。' },
+    { num: 'WKg', suit: '权杖', rank: '国王', name: '权杖国王', up: '领导力、敢闯、定调', down: '独断、好大喜功', text: '天然的主人姿态，适合牵头。' },
+    // ── 圣杯 Cups（水）──
+    { num: 'C1', suit: '圣杯', rank: 'Ace', name: '圣杯Ace', up: '爱的开端、情感涌动', down: '情感封闭、错失', text: '一颗心刚打开，先感受别急着定义。' },
+    { num: 'C2', suit: '圣杯', rank: '2', name: '圣杯2', up: '配对、平等关系', down: '失衡、貌合神离', text: '两个人的事，势均力敌才长久。' },
+    { num: 'C3', suit: '圣杯', rank: '3', name: '圣杯3', up: '欢聚、庆祝、友谊', down: '浮泛社交、虚热闹', text: '值得小聚一下，但别只看表面热闹。' },
+    { num: 'C4', suit: '圣杯', rank: '4', name: '圣杯4', up: '疏离、不满足、观望', down: '错失机会、闷', text: '有点腻了眼下，但新东西在敲门。' },
+    { num: 'C5', suit: '圣杯', rank: '5', name: '圣杯5', up: '失落、遗憾、空杯', down: '沉溺悲伤、转不过弯', text: '盯着眼前的空，别忘身后还有满的。' },
+    { num: 'C6', suit: '圣杯', rank: '6', name: '圣杯6', up: '怀旧、安全感、旧识', down: '恋旧、走不出来', text: '熟悉的人事让你安心，但别困住。' },
+    { num: 'C7', suit: '圣杯', rank: '7', name: '圣杯7', up: '幻想、选择过多', down: '空想、不落地', text: '脑内戏很多，挑一个真的去试。' },
+    { num: 'C8', suit: '圣杯', rank: '8', name: '圣杯8', up: '出走、不满足现状', down: '逃避、半途弃', text: '现有的不够了，离开是为找更对的。' },
+    { num: 'C9', suit: '圣杯', rank: '9', name: '圣杯9', up: '满足、如愿、独享', down: '自满、孤立', text: '小确幸到手，知足就好。' },
+    { num: 'C10', suit: '圣杯', rank: '10', name: '圣杯10', up: '圆满、归属、家庭暖', down: '表面和睦、疏离', text: '关系里的安稳感，是最贵的资产。' },
+    { num: 'CP', suit: '圣杯', rank: '侍从', name: '圣杯侍从', up: '温柔、好奇、共情', down: '情绪化、敏感过度', text: '带着心去探索，感受力是天赋。' },
+    { num: 'CK', suit: '圣杯', rank: '骑士', name: '圣杯骑士', up: '浪漫、理想化、深情', down: '不切实际、飘', text: '把感情活成诗篇，但要落地。' },
+    { num: 'CQ', suit: '圣杯', rank: '王后', name: '圣杯王后', up: '包容、直觉、疗愈', down: '情绪淹没、过度付出', text: '能接住别人的情绪，也别忘了自己。' },
+    { num: 'CKg', suit: '圣杯', rank: '国王', name: '圣杯国王', up: '情绪稳定、共情力、支持者', down: '情感操控、压抑', text: '温柔而有边界，是关系里的定海神针。' },
+    // ── 宝剑 Swords（风）──
+    { num: 'S1', suit: '宝剑', rank: 'Ace', name: '宝剑Ace', up: '清明、洞察、破题', down: '锋利伤己、钻牛角尖', text: '一念通透，先想明白再出手。' },
+    { num: 'S2', suit: '宝剑', rank: '2', name: '宝剑2', up: '两难、权衡、暂缓', down: '逃避决定、内耗', text: '两边都放不下，先别逼自己立刻选。' },
+    { num: 'S3', suit: '宝剑', rank: '3', name: '宝剑3', up: '心痛、割裂、清醒', down: '沉溺痛苦、反复撕', text: '痛是提醒你哪里错了，别反复撕伤口。' },
+    { num: 'S4', suit: '宝剑', rank: '4', name: '宝剑4', up: '休整、喘息、蓄力', down: '停滞、回避', text: '累了就停，休整不是认输。' },
+    { num: 'S5', suit: '宝剑', rank: '5', name: '宝剑5', up: '争执、小胜、代价', down: '赢了道理输了关系', text: '争赢了但伤了人，值不值要想清。' },
+    { num: 'S6', suit: '宝剑', rank: '6', name: '宝剑6', up: '过渡、离开乱象', down: '勉强前行、放不下', text: '带着伤也要往前，水面会平静。' },
+    { num: 'S7', suit: '宝剑', rank: '7', name: '宝剑7', up: '谋略、暗中准备', down: '取巧、不诚实', text: '有点小算盘，但别骗人骗己。' },
+    { num: 'S8', suit: '宝剑', rank: '8', name: '宝剑8', up: '自我设限、被困', down: '其实能挣脱', text: '很多束缚是自己绑的，看清就能解。' },
+    { num: 'S9', suit: '宝剑', rank: '9', name: '宝剑9', up: '焦虑、夜不能寐', down: '灾难化想象', text: '想最坏的事多半不会发生，先睡一觉。' },
+    { num: 'S10', suit: '宝剑', rank: '10', name: '宝剑10', up: '谷底、终结、解脱前夜', down: '长期痛苦、难翻篇', text: '最难的已经过去，天快亮了。' },
+    { num: 'SP', suit: '宝剑', rank: '侍从', name: '宝剑侍从', up: '机敏、求知、警觉', down: '多疑、信息焦虑', text: '脑子活、爱打听，适合做研究。' },
+    { num: 'SK', suit: '宝剑', rank: '骑士', name: '宝剑骑士', up: '敏锐、直率、行动快', down: '急躁、言语伤人', text: '想到就冲，但嘴上留点分寸。' },
+    { num: 'SQ', suit: '宝剑', rank: '王后', name: '宝剑王后', up: '理性、犀利、独立', down: '冷峻、挑剔', text: '头脑清醒的那位，看问题一针见血。' },
+    { num: 'SKg', suit: '宝剑', rank: '国王', name: '宝剑国王', up: '公正、思辨、决断', down: '冷酷、好辩', text: '以理服人的裁判者，逻辑即权威。' },
+    // ── 星币 Pentacles（土）──
+    { num: 'P1', suit: '星币', rank: 'Ace', name: '星币Ace', up: '新机会、务实开端', down: '错失、空想不落地', text: '一个实在的苗头，值得投入。' },
+    { num: 'P2', suit: '星币', rank: '2', name: '星币2', up: ' juggling、平衡收支', down: '顾此失彼、不稳', text: '多线运转，重点是别掉球。' },
+    { num: 'P3', suit: '星币', rank: '3', name: '星币3', up: '协作、匠艺、打底', down: '配合差、粗制', text: '三两人把事做扎实，基础最重要。' },
+    { num: 'P4', suit: '星币', rank: '4', name: '星币4', up: '守住、节俭、稳健', down: '吝啬、不敢投入', text: '握得紧是安全，但也别错失机会。' },
+    { num: 'P5', suit: '星币', rank: '5', name: '星币5', up: '匮乏、难关、求助', down: '孤立无援、硬扛', text: '难是暂时的，开口求助不丢人。' },
+    { num: 'P6', suit: '星币', rank: '6', name: '星币6', up: '给予、互助、流动', down: '施舍姿态、不对等', text: '有余力帮人，关系就转起来了。' },
+    { num: 'P7', suit: '星币', rank: '7', name: '星币7', up: '等待、耕耘、复盘', down: '焦虑回报、急功', text: '种下去了，给点时间长。' },
+    { num: 'P8', suit: '星币', rank: '8', name: '星币8', up: '精进、打磨、熟练', down: '重复枯燥、钻钱眼', text: '把一件事做到精，价值自然来。' },
+    { num: 'P9', suit: '星币', rank: '9', name: '星币9', up: '丰足、自足、成果', down: '孤独富足、守财', text: '自己撑起了一片天，享受它。' },
+    { num: 'P10', suit: '星币', rank: '10', name: '星币10', up: '积累、传承、安稳', down: '为钱所累、空心', text: '把家底与关系都攒住了，是厚福。' },
+    { num: 'PP', suit: '星币', rank: '侍从', name: '星币侍从', up: '踏实、好学、萌芽', down: '笨拙、慢热', text: '从最基础的做起，稳扎稳打。' },
+    { num: 'PK', suit: '星币', rank: '骑士', name: '星币骑士', up: '可靠、务实、推进', down: '迟钝、固执', text: '一步一个脚印，把事落到实处。' },
+    { num: 'PQ', suit: '星币', rank: '王后', name: '星币王后', up: '丰盛、持家、滋养', down: '物欲、控制', text: '把日子过成安稳的丰盛，是种能力。' },
+    { num: 'PKg', suit: '星币', rank: '国王', name: '星币国王', up: '稳健、富足、掌管', down: '守财奴、抠门', text: '实在的掌控者，资源在他手里会生利息。' },
+];
+
+/** 全牌（78）：用于 deck='full'。 */
+const FULL_DECK = [...MAJOR_ARCANA, ...MINOR_ARCANA];
+
+/** 日期/问题 → 确定性哈希。 */
+function hash(str, salt) {
+    let x = 2166136261;
+    const s = `${str}#${salt}`;
+    for (let i = 0; i < s.length; i++) {
+        x ^= s.charCodeAt(i);
+        x = Math.imul(x, 16777619);
+    }
+    return (x ^ (x >>> 15)) >>> 0;
+}
+
+function todayYmd() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function pickCard(seedStr, salt, deck) {
+    const card = deck[hash(seedStr, salt) % deck.length];
+    const reversed = hash(seedStr, `${salt}:rev`) % 2 === 1;
+    return {
+        num: card.num,
+        name: card.name,
+        suit: card.suit ?? null,
+        rank: card.rank ?? null,
+        orientation: reversed ? '逆位' : '正位',
+        keyword: reversed ? card.down : card.up,
+        text: card.text,
+    };
+}
+
+/**
+ * 塔罗主函数。
+ * @param {{ mode?:'daily'|'three'|'five', spread?:1|3|5, question?:string, date?:string, deck?:'major'|'full' }} input
+ *  · deck='major'（默认，兼容旧行为）：仅 22 大阿卡纳；'full'：78 全牌。
+ *  · spread=1：每日一牌；spread=3：三牌阵（过去/现在/未来）；spread=5：五牌阵（过去/现在/未来/建议/结果）。
+ *    未给 spread 时由 mode 推断：daily→1，three→3。
+ */
+function computeTarot(input) {
+    const deck = input?.deck === 'full' ? FULL_DECK : MAJOR_ARCANA;
+    let spread = input?.spread === 1 || input?.spread === 3 || input?.spread === 5
+        ? input.spread
+        : (input?.mode === 'three' || input?.mode === 'five' ? (input.mode === 'five' ? 5 : 3) : 1);
+    const date = typeof input?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input.date.trim()) ? input.date.trim() : todayYmd();
+    const question = typeof input?.question === 'string' && input.question.trim() !== '' ? input.question.trim() : null;
+    const seed = `${date}|${question ?? ''}|${deck.length}`;
+
+    // 每日一牌
+    if (spread === 1) {
+        const card = pickCard(seed, 'daily', deck);
+        return {
+            meta: { mode: 'daily', deck: input?.deck === 'full' ? 'full' : 'major', date, question, spread: 1 },
+            card,
+            sources: [deck === FULL_DECK ? '78 全牌：RWS 通行释义（白话提炼）' : '22 大阿卡纳：塔罗通行释义（白话提炼）', '抽牌：日期哈希确定性映射（同日同结果）'],
+            disclaimer: '塔罗为娱乐向引导工具，牌面不预示命运；重大决策请以现实依据为准。',
+        };
+    }
+
+    // 三/五牌阵需要问题
+    if (!question) {
+        throw new Error('三牌阵/五牌阵需要 question（所问何事）——请先向用户问清问题，不要代填。');
+    }
+    const positions = spread === 5
+        ? ['过去', '现在', '未来', '建议', '结果']
+        : ['过去', '现在', '未来'];
+    const cards = positions.map((pos, i) => ({ position: pos, ...pickCard(seed, `spread:${spread}:${i}`, deck) }));
+
+    // 去重：哈希撞车时整卡顺延（确定性），牌名/关键词/释义同步换，避免「女祭司配愚者关键词」式矛盾。
+    const used = new Set();
+    for (const c of cards) {
+        let ref = deck.find((d) => d.name === c.name);
+        let idx = deck.indexOf(ref);
+        while (used.has(ref.name)) {
+            idx = (idx + 1) % deck.length;
+            ref = deck[idx];
+        }
+        c.num = ref.num; c.name = ref.name; c.suit = ref.suit ?? null; c.rank = ref.rank ?? null;
+        c.keyword = c.orientation === '逆位' ? ref.down : ref.up;
+        c.text = ref.text;
+        used.add(c.name);
+    }
+
+    return {
+        meta: { mode: spread === 5 ? 'five' : 'three', deck: input?.deck === 'full' ? 'full' : 'major', date, question, spread },
+        cards,
+        sources: [deck === FULL_DECK ? '78 全牌：RWS 通行释义（白话提炼）' : '22 大阿卡纳：塔罗通行释义（白话提炼）', '抽牌：问题+日期哈希确定性映射（同日同问题同结果）'],
+        disclaimer: '塔罗为娱乐向引导工具，牌面不预示命运；重大决策请以现实依据为准。',
+    };
+}
+
+return { MAJOR_ARCANA, MINOR_ARCANA, FULL_DECK, computeTarot };
+})();
+
+const { signOfDate, SIGNS, computeStar: computeStarFn } = __star
+const { computeNumerology } = __numerology
+const { computeTarot } = __tarot
+
+/* ---------- 12 星座文案 ---------- */
+const SIGN_TEXT = {
+  '白羊座': { bits: ['先动了再说', '火来得快去得也快', '没人看见会难受'], eye: '像个一直在开机的人', one: '你不是脾气大，你是话全放在脸上。' },
+  '金牛座': { bits: ['认准的事不轻易改', '吃好睡好就是安全感', '慢，但没退过'], eye: '最难约，也最靠得住的那个', one: '你不是慢，你是不想白走一趟。' },
+  '双子座': { bits: ['脑子总比嘴快半拍', '三分钟热度是真的', '一个人也能跟自己聊起来'], eye: '话最多，但心里的事不说', one: '你不无聊，你只是没法长时间盯着一件事。' },
+  '巨蟹座': { bits: ['小事记得比谁都清楚', '先照顾别人再照顾自己', '壳硬，里面很软'], eye: '那个会问你吃饭没的人', one: '你护着的东西，比你自己以为的多。' },
+  '狮子座': { bits: ['需要被看见才算活过', '答应的事死也要做完', '面子和义气一样重'], eye: '场子里最亮的那个', one: '你不是爱表现，你是怕没人记得你。' },
+  '处女座': { bits: ['眼里容不下乱', '自我要求比谁都高', '嘴上挑剔，手上最实'], eye: '最靠谱，也最难夸', one: '你挑的从来不是别人，是自己。' },
+  '天秤座': { bits: ['谁都不想让失望', '选择困难是真的', '场面话不是为了骗人'], eye: '好说话，其实心里有杆秤', one: '你不是没主见，你是太清楚每个选择都会伤人。' },
+  '天蝎座': { bits: ['记得比你久', '不轻易交底', '一旦认定就不回头'], eye: '看不透，但想靠近', one: '你不是记仇，你是什么都不肯忘。' },
+  '射手座': { bits: ['待不住，脚底有风', '说话直得像刀', '摔了也能笑出来'], eye: '最会玩，也最会跑', one: '你不是不负责，你是不想被困住。' },
+  '摩羯座': { bits: ['话少，事多', '早早就想好了后路', '苦自己扛'], eye: '像个提前老了的人', one: '你不是冷，你是把热都留给结果。' },
+  '水瓶座': { bits: ['想法总跟人差一条街', '要独处才充得进电', '对朋友比对恋人上心'], eye: '怪，但怪得有点道理', one: '你不是不合群，你是没必要合。' },
+  '双鱼座': { bits: ['共情到会累', '活在想象里', '心软得快'], eye: '最好欺负，也最会心疼人', one: '你不是不现实，你是舍不得让现实赢。' },
+}
+
+const MONTHS = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']
+const MDAYS = [31,29,31,30,31,30,31,31,30,31,30,31]
+
+const state = { page: 'home', sign: null, num: null, tarot: null }
+const view = document.getElementById('view')
+const backBtn = document.getElementById('back')
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+function dayOptions(m){
+  const n = MDAYS[m-1]
+  let o = ''
+  for (let d=1; d<=n; d++) o += '<option value="'+d+'">'+d+'日</option>'
+  return o
+}
+
+function renderHome(){
+  return `
+  <div class="hero">
+    <div class="kicker">三 分 钟 玄 学</div>
+    <h2>你生下来，<br>带了点什么<em>·</em></h2>
+    <p>不用注册，不用联网。填个字，答案就在手机上。</p>
+  </div>
+  <div class="cards">
+    <button class="card" data-go="sign">
+      <div class="ico">✦</div>
+      <div><b>你的星座</b><span>生日一填，星座、性格、今天该小心什么</span></div>
+    </button>
+    <button class="card" data-go="num">
+      <div class="ico">№</div>
+      <div><b>生命数字</b><span>出生年月日，算你这辈子最硬的那个数</span></div>
+    </button>
+    <button class="card" data-go="tarot">
+      <div class="ico">🂠</div>
+      <div><b>抽三张牌</b><span>有事想不通，就让牌面替你说一句话</span></div>
+    </button>
+  </div>`
+}
+
+function renderSign(){
+  if (state.sign){
+    const r = state.sign
+    const t = SIGN_TEXT[r.sign.name] || { bits:[], eye:'', one:'' }
+    return `
+    <div class="result">
+      <div class="card-res">
+        <p class="subl">你 是</p>
+        <p class="sig">${esc(r.sign.name)}</p>
+        <div class="tagrow">
+          <span class="tag gold">${esc(r.sign.element)}</span>
+          <span class="tag">守护星 · ${esc(r.sign.planet)}</span>
+          <span class="tag">${esc(r.sign.range)}</span>
+        </div>
+      </div>
+      <div class="card-res">
+        <h3 class="sec">你身上最明显的三件事</h3>
+        <ul class="pinset">${t.bits.map(b=>'<li>'+esc(b)+'</li>').join('')}</ul>
+        <h3 class="sec">别人眼里的你</h3>
+        <p class="tone">${esc(t.eye)}。</p>
+        <h3 class="sec">合拍 / 容易吵</h3>
+        <div class="tagrow">
+          <span class="tag green">合拍 · ${esc(r.sign.compatible)}</span>
+        </div>
+        <p class="quote">${esc(t.one)}</p>
+      </div>
+      <div class="card-res">
+        <h3 class="sec" style="margin-top:0">今天（${esc(r.meta.date)}）</h3>
+        <p class="tone">${esc(r.daily.tone)}</p>
+        <div class="dimrow">
+          ${r.daily.dims.map(d=>'<div class="dim"><i>'+esc(d.name)+'</i><b>'+esc(d.text)+'</b></div>').join('')}
+        </div>
+        <div class="tagrow" style="margin-top:16px">
+          <span class="tag gold">幸运色 · ${esc(r.daily.luckyColor)}</span>
+          <span class="tag gold">幸运数 · ${r.daily.luckyNumber}</span>
+        </div>
+      </div>
+      <div class="share">长按结果卡保存图 · 发给最像这个星座的人</div>
+      <button class="btn ghost" data-reset style="margin-top:16px">换个人再测</button>
+      <p class="disclaimer">星座档案为静态天文口径；当日基调按日期生成，纯娱乐向。</p>
+    </div>`
+  }
+  return `
+  <div class="form">
+    <label>你哪一天生的（公历）</label>
+    <div class="row">
+      <select id="sm">${MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('')}</select>
+      <select id="sd">${dayOptions(1)}</select>
+    </div>
+    <button class="btn" id="signGo">看我的星座</button>
+    <p class="err hide" id="signErr"></p>
+  </div>`
+}
+
+function renderNum(){
+  if (state.num){
+    const r = state.num
+    const [life, birth, att] = r.numbers
+    return `
+    <div class="result">
+      <div class="card-res">
+        <p class="subl">生命路径数</p>
+        <div class="big"><span class="n">${life.number}</span><span class="u">${life.master ? '主 数' : 'LIFE PATH'}</span></div>
+        <p class="tone">${esc(life.meaning)}</p>
+      </div>
+      <div class="card-res">
+        <h3 class="sec" style="margin-top:0">生日数 · ${birth.number}</h3>
+        <p class="tone">${esc(birth.meaning)}</p>
+        <h3 class="sec">态度数 · ${att.number}</h3>
+        <p class="tone">${esc(att.meaning)}</p>
+        <p class="quote">生命路径数决定你走哪条路，生日数决定你拿什么走，态度数决定别人第一眼看到什么。</p>
+      </div>
+      <div class="share">长按结果卡保存图 · 发给同一个数的人</div>
+      <button class="btn ghost" data-reset style="margin-top:16px">换个生日再算</button>
+      <p class="disclaimer">${esc(r.meta.birth)} · 西方数字学通行口径，纯算法推演，不含命定断言。</p>
+    </div>`
+  }
+  const y = new Date().getFullYear()
+  let yrs = ''
+  for (let i=y; i>=y-100; i--) yrs += '<option value="'+i+'">'+i+'年</option>'
+  return `
+  <div class="form">
+    <label>你的出生年月日（公历）</label>
+    <div class="row" style="margin-bottom:10px">
+      <select id="ny" style="flex:1.3">${yrs}</select>
+    </div>
+    <div class="row">
+      <select id="nm">${MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('')}</select>
+      <select id="nd">${dayOptions(1)}</select>
+    </div>
+    <button class="btn" id="numGo">算我的数字</button>
+    <p class="err hide" id="numErr"></p>
+  </div>`
+}
+
+function renderTarot(){
+  if (state.tarot){
+    const r = state.tarot
+    return `
+    <div class="result">
+      <div class="card-res">
+        <h3 class="sec" style="margin-top:0">你问的事</h3>
+        <p class="tone">${esc(r.meta.question)}</p>
+      </div>
+      <div class="card-res">
+        <h3 class="sec" style="margin-top:0">三张牌</h3>
+        ${r.cards.map(c=>`
+          <div class="cardline">
+            <div class="pos">${esc(c.position)}</div>
+            <div class="body">
+              <div class="nm">${esc(c.name)}<i>${esc(c.orientation)}</i></div>
+              <div class="kw">${esc(c.keyword)}</div>
+              <div class="tx">${esc(c.text)}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div class="share">长按保存 · 过一周再看一遍，牌是照时间的</div>
+      <button class="btn ghost" data-reset style="margin-top:16px">换个问题再抽</button>
+      <p class="disclaimer">${esc(r.disclaimer || '塔罗为娱乐向引导工具，牌面不预示命运。')}</p>
+    </div>`
+  }
+  return `
+  <div class="form">
+    <label>你最近在想的事（一句话就够了）</label>
+    <input type="text" id="tq" placeholder="比如：这工作要不要辞" maxlength="40">
+    <p class="subl" style="margin-top:10px;font-size:12.5px">不填也可以，那就抽一张今天专属的牌。</p>
+    <button class="btn" id="tarotGo">抽牌</button>
+    <p class="err hide" id="tarotErr"></p>
+  </div>`
+}
+
+function render(){
+  const onHome = state.page === 'home'
+  backBtn.classList.toggle('hide', onHome)
+  if (state.page === 'home') view.innerHTML = renderHome()
+  else if (state.page === 'sign') view.innerHTML = renderSign()
+  else if (state.page === 'num') view.innerHTML = renderNum()
+  else view.innerHTML = renderTarot()
+  window.scrollTo({ top: 0, behavior: 'instant' })
+}
+
+backBtn.addEventListener('click', () => {
+  if (state.page === 'sign' && state.sign) { state.sign = null; render(); return }
+  if (state.page === 'num' && state.num) { state.num = null; render(); return }
+  if (state.page === 'tarot' && state.tarot) { state.tarot = null; render(); return }
+  state.page = 'home'; render()
+})
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-go],[data-reset]')
+  if (!t) return
+  if (t.dataset.go){ state.page = t.dataset.go; render(); return }
+  if (t.hasAttribute('data-reset')){
+    state.sign = state.num = state.tarot = null; render()
+  }
+})
+
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'sm' || e.target.id === 'nm'){
+    const dSel = document.getElementById(e.target.id === 'sm' ? 'sd' : 'nd')
+    if (dSel) dSel.innerHTML = dayOptions(Number(e.target.value))
+  }
+})
+
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'signGo'){
+    const m = Number(document.getElementById('sm').value)
+    const d = Number(document.getElementById('sd').value)
+    const r = computeStar(m, d)
+    if (!r){ show('signErr', '这个日期没有对应星座，换个日子'); return }
+    state.sign = r; render()
+  }
+  if (e.target.id === 'numGo'){
+    const y = Number(document.getElementById('ny').value)
+    const m = Number(document.getElementById('nm').value)
+    const d = Number(document.getElementById('nd').value)
+    try {
+      state.num = computeNumerology({ year: y, month: m, day: d })
+      render()
+    } catch (err){ show('numErr', err.message) }
+  }
+  if (e.target.id === 'tarotGo'){
+    const q = document.getElementById('tq').value.trim()
+    try {
+      const r = q
+        ? computeTarot({ mode: 'three', question: q })
+        : computeTarot({ mode: 'daily' })
+      if (!q){
+        // 每日一牌转成三张同一天的展示
+        state.tarot = { meta: { question: '今天' }, cards: [{ position: '今日', ...r.card }], disclaimer: r.disclaimer }
+      } else {
+        state.tarot = r
+      }
+      render()
+    } catch (err){ show('tarotErr', err.message) }
+  }
+})
+
+function show(id, msg){
+  const el = document.getElementById(id)
+  if (!el) return
+  el.textContent = msg
+  el.classList.remove('hide')
+}
+
+/* 星座计算：用当前年份拼出全日期喂给引擎（星座只看月日） */
+function computeStar(m, d){
+  const y = new Date().getFullYear()
+  const p = n => String(n).padStart(2, '0')
+  try {
+    const r = computeStarFn(y + '-' + p(m) + '-' + p(d))
+    if (r && r.sign) return r
+  } catch (e) {}
+  const s = (SIGNS || []).find(x => (m === x.range[0] && d >= x.range[1]) || (m === x.range[2] && d <= x.range[3]))
+  if (!s) return null
+  return { sign: s, meta: { date: todayStr() }, daily: { tone: '今天先喘口气，别急着下结论。', dims: [], luckyColor: '米白', luckyNumber: 7 } }
+}
+
+function todayStr(){
+  const dt = new Date()
+  const p = n => String(n).padStart(2,'0')
+  return dt.getFullYear() + '-' + p(dt.getMonth()+1) + '-' + p(dt.getDate())
+}
+
+render()
+</script>
+</body>
+</html>
