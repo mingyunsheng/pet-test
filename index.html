@@ -53,12 +53,14 @@
   .opt.sel { border-color: #c15b3c; background: #fdf3ee; }
   .opt b { color: #c15b3c; font-weight: 600; flex: 0 0 auto; }
   .back {
-    margin-top: 20px; width: 100%; padding: 14px; border-radius: 14px;
-    border: 1.5px solid #d9c8b4; background: #fff; color: #7a6553;
-    font-size: 15.5px; font-family: inherit; cursor: pointer; font-weight: 500;
-    transition: all .14s ease;
+    margin-top: 14px; width: 100%; padding: 16px 18px; border-radius: 14px;
+    border: 1.5px solid #e8dccd; background: #fff; color: #2c2320;
+    font-size: 15.5px; line-height: 1.5; font-family: inherit; cursor: pointer;
+    transition: all .14s ease; display: flex; gap: 12px; align-items: flex-start;
+    text-align: left;
   }
-  .back:active { border-color: #c15b3c; color: #c15b3c; background: #fdf3ee; }
+  .back b { color: #c15b3c; font-weight: 600; flex: 0 0 auto; }
+  .back:active { transform: scale(.99); border-color: #c15b3c; background: #fdf3ee; }
 
   /* 结果 */
   #result { flex: 1; }
@@ -106,7 +108,7 @@
     <div class="qnum" id="qnum">01</div>
     <h2 class="qtext" id="qtext">题目</h2>
     <div class="opts" id="opts"></div>
-    <button class="back hide" id="prevBtn">← 上一题（选错了点这里重新选）</button>
+    <button class="back hide" id="prevBtn"><b>·</b><span>← 上一题 · 选错了点这里重选</span></button>
   </section>
 
   <section id="result" class="hide">
