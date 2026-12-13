@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12101a">
-<title>命里那点事 · 星座 · 生命数字 · 塔罗</title>
+<title>命里那点事 · 一个人一份报告</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -12,98 +12,71 @@
     background:#12101a;color:#ece8f5;min-height:100vh;
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
     font-size:16px;line-height:1.65;
-    background-image:radial-gradient(ellipse 80% 50% at 50% 0%,#241d33 0%,#12101a 55%);
+    background-image:radial-gradient(ellipse 90% 45% at 50% 0%,#251e36 0%,#12101a 60%);
     background-repeat:no-repeat;
   }
-  .wrap{max-width:520px;margin:0 auto;padding:0 18px 60px}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px 70px}
   .bar{display:flex;align-items:center;gap:10px;padding:20px 0 6px;min-height:56px}
   .bar h1{font-size:17px;font-weight:600;margin:0;letter-spacing:.06em;color:#cfc8e4}
-  .backbar{
-    width:38px;height:38px;flex:0 0 auto;border-radius:50%;
-    border:1px solid #3a3350;background:#1a1726;color:#cfc8e4;
-    font-size:19px;line-height:1;cursor:pointer;transition:all .15s;
-    display:flex;align-items:center;justify-content:center;padding:0;padding-bottom:2px;
-  }
+  .backbar{width:38px;height:38px;flex:0 0 auto;border-radius:50%;border:1px solid #3a3350;background:#1a1726;color:#cfc8e4;font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 2px 0}
   .backbar:active{background:#241f34;transform:scale(.94)}
   .hide{display:none!important}
-
-  /* home */
-  .hero{padding:34px 2px 26px}
+  .hero{padding:30px 2px 22px}
   .hero .kicker{font-size:12px;letter-spacing:.34em;color:#7d7595;margin-bottom:14px}
-  .hero h2{font-size:31px;line-height:1.25;margin:0 0 14px;font-weight:800;letter-spacing:.01em}
+  .hero h2{font-size:30px;line-height:1.28;margin:0 0 12px;font-weight:800}
   .hero h2 em{font-style:normal;color:#d9a373}
-  .hero p{margin:0;color:#9a92b4;font-size:14.5px}
-  .cards{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-  .card{
-    display:flex;align-items:center;gap:15px;padding:18px 18px;border-radius:18px;
-    background:linear-gradient(145deg,#1e1a2b,#181522);border:1px solid #2c2741;
-    cursor:pointer;transition:all .16s;text-align:left;width:100%;color:inherit;font-family:inherit;
-  }
-  .card:active{transform:scale(.985);border-color:#4a3f66}
-  .card .ico{width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#241f34}
-  .card b{display:block;font-size:16.5px;font-weight:600;margin-bottom:2px}
-  .card span{display:block;font-size:13px;color:#8d86a8;line-height:1.5}
-  .foot{margin-top:38px;text-align:center;font-size:11.5px;color:#5d5773;line-height:1.8}
-
-  /* form */
-  .form{background:#1a1726;border:1px solid #2c2741;border-radius:18px;padding:20px 18px;margin-top:12px}
-  .form label{display:block;font-size:13px;color:#9a92b4;margin:0 0 8px;letter-spacing:.05em}
-  .form label:not(:first-child){margin-top:18px}
-  .row{display:flex;gap:10px}
+  .hero p{margin:0;color:#9a92b4;font-size:14.5px;line-height:1.7}
+  .block{margin-top:20px}
+  .block .ttl{font-size:12.5px;color:#8d86a8;letter-spacing:.16em;margin-bottom:10px}
+  .hint{font-size:12.5px;color:#6f6888;margin-top:8px;line-height:1.6}
+  .row{display:flex;gap:8px}
   select,input[type=text]{
-    width:100%;padding:13px 14px;border-radius:12px;border:1px solid #332d47;
+    width:100%;padding:13px 13px;border-radius:12px;border:1px solid #332d47;
     background:#221d31;color:#ece8f5;font-size:16px;font-family:inherit;outline:none;
     appearance:none;-webkit-appearance:none;
   }
   select:focus,input:focus{border-color:#6f5f9e}
-  .btn{
-    display:block;width:100%;margin-top:22px;padding:16px;border-radius:14px;border:none;
-    background:linear-gradient(135deg,#c9805c,#a95f43);color:#fff;font-size:16.5px;font-weight:600;
-    font-family:inherit;cursor:pointer;letter-spacing:.04em;transition:all .15s;
-  }
+  .btn{display:block;width:100%;margin-top:26px;padding:16px;border-radius:14px;border:none;background:linear-gradient(135deg,#c9805c,#a95f43);color:#fff;font-size:16.5px;font-weight:600;font-family:inherit;cursor:pointer;letter-spacing:.04em}
   .btn:active{transform:scale(.985);filter:brightness(.94)}
   .btn.ghost{background:none;border:1px solid #3a3350;color:#a79fc0;font-weight:500}
   .err{color:#e07070;font-size:13.5px;margin-top:14px;line-height:1.6}
-
-  /* result */
-  .result{margin-top:16px;animation:fade .35s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .card-res{background:#1a1726;border:1px solid #2c2741;border-radius:20px;padding:24px 20px;margin-bottom:14px}
-  .sig{
-    font-size:30px;font-weight:800;margin:0 0 4px;letter-spacing:.02em;
-  }
-  .subl{font-size:13px;color:#8d86a8;letter-spacing:.08em}
-  .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .res{margin-top:14px;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .c{background:#1a1726;border:1px solid #2c2741;border-radius:20px;padding:22px 19px;margin-bottom:13px}
+  .c .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .c .lab{font-size:11.5px;letter-spacing:.2em;color:#7d7595}
+  .c .sc{font-size:12px;color:#d9a373;letter-spacing:.1em}
+  .bigth{font-size:29px;font-weight:800;margin:0 0 4px;letter-spacing:.01em}
+  .sub{font-size:12.5px;color:#8d86a8;letter-spacing:.06em}
+  .tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
   .tag{font-size:12.5px;padding:5px 11px;border-radius:20px;background:#241f34;color:#b3aacd;border:1px solid #322b47}
-  .tag.gold{color:#e0b184;border-color:#4a382b;background:#241d1a}
-  .tag.green{color:#8fcfa8;border-color:#254635;background:#182420}
-  .tag.red{color:#e09a9a;border-color:#4a2b2b;background:#241818}
-  h3.sec{font-size:13px;color:#8d86a8;letter-spacing:.14em;margin:26px 0 12px;font-weight:500}
-  .pinset li{margin:0 0 11px;padding-left:18px;position:relative;font-size:15.5px;line-height:1.6}
-  .pinset li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#a95f43}
+  .tag.g{color:#e0b184;border-color:#4a382b;background:#241d1a}
+  .tag.ok{color:#8fcfa8;border-color:#254635;background:#182420}
+  .tag.no{color:#e09a9a;border-color:#4a2b2b;background:#241818}
+  h3.sec{font-size:12.5px;color:#8d86a8;letter-spacing:.14em;margin:22px 0 10px;font-weight:500}
   .pinset{list-style:none;padding:0;margin:0}
-  .quote{margin:22px 0 0;padding:16px 18px;border-left:2px solid #a95f43;background:#1e1a29;border-radius:0 12px 12px 0;color:#cfc4e0;font-size:15px;line-height:1.7}
-  .big{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px}
-  .big .n{font-size:54px;font-weight:800;line-height:1;color:#e0b184;letter-spacing:-.02em}
-  .big .u{font-size:13px;color:#8d86a8;letter-spacing:.1em}
-  .tone{font-size:15px;color:#cfc4e0;line-height:1.75}
-  .dimrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  .dim{flex:1 1 120px;background:#221d31;border-radius:12px;padding:10px 12px;min-width:0}
-  .dim i{display:block;font-style:normal;font-size:11.5px;color:#8d86a8;letter-spacing:.08em;margin-bottom:3px}
-  .dim b{font-size:14.5px;color:#e4dcef;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .disclaimer{font-size:11.5px;color:#5d5773;line-height:1.8;margin-top:26px;text-align:center}
-  .cardline{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #262135}
-  .cardline:last-child{border-bottom:none}
-  .cardline .pos{flex:0 0 52px;font-size:12px;color:#8d86a8;letter-spacing:.1em;padding-top:3px}
-  .cardline .body{flex:1;min-width:0}
-  .cardline .nm{font-size:16.5px;font-weight:600;margin-bottom:4px}
-  .cardline .nm i{font-style:normal;font-size:12px;color:#d9a373;margin-left:8px;font-weight:500}
-  .cardline .kw{font-size:13px;color:#a79fc0;margin-bottom:6px}
-  .cardline .tx{font-size:14px;color:#b9b1cf;line-height:1.7}
-  .share{
-    margin-top:20px;padding:13px;border-radius:14px;border:1px dashed #3f3757;
-    background:#171420;color:#8d86a8;font-size:13px;text-align:center;line-height:1.7;
-  }
+  .pinset li{margin:0 0 10px;padding-left:18px;position:relative;font-size:15.5px;line-height:1.6}
+  .pinset li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#a95f43}
+  .tone{font-size:15px;color:#cfc4e0;line-height:1.75;margin:0}
+  .quote{margin:18px 0 0;padding:15px 17px;border-left:2px solid #a95f43;background:#1e1a29;border-radius:0 12px 12px 0;color:#cfc4e0;font-size:15px;line-height:1.7}
+  .numline{display:flex;gap:9px;margin:4px 0 14px}
+  .numbox{flex:1;background:#221d31;border-radius:13px;padding:12px 10px;text-align:center;min-width:0}
+  .numbox b{display:block;font-size:27px;font-weight:800;color:#e0b184;line-height:1.15}
+  .numbox i{display:block;font-style:normal;font-size:11px;color:#8d86a8;margin-top:3px;letter-spacing:.06em}
+  .dimrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .dim{flex:1 1 120px;background:#221d31;border-radius:12px;padding:9px 12px;min-width:0}
+  .dim i{display:block;font-style:normal;font-size:11px;color:#8d86a8;letter-spacing:.06em;margin-bottom:3px}
+  .dim b{font-size:14px;color:#e4dcef;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .score{display:flex;align-items:center;gap:14px;margin:6px 0 14px}
+  .score .v{font-size:46px;font-weight:800;line-height:1;color:#e0b184;letter-spacing:-.02em;flex:0 0 auto}
+  .score .d{flex:1;font-size:14px;color:#b9b1cf;line-height:1.6}
+  .baro{height:5px;border-radius:3px;background:#241f34;overflow:hidden;margin:0 0 16px}
+  .baro i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#a95f43,#e0b184)}
+  .adv{margin:8px 0 0}
+  .adv li{margin:0 0 9px;padding-left:18px;position:relative;font-size:15px;line-height:1.65;color:#cfc4e0}
+  .adv li:before{content:"·";position:absolute;left:5px;top:-2px;color:#a95f43;font-size:20px;font-weight:700}
+  .share{margin-top:18px;padding:13px;border-radius:14px;border:1px dashed #3f3757;background:#171420;color:#8d86a8;font-size:13px;text-align:center;line-height:1.7}
+  .disclaimer{font-size:11.5px;color:#5d5773;line-height:1.8;margin-top:24px;text-align:center}
 </style>
 </head>
 <body>
@@ -113,7 +86,7 @@
     <h1>命里那点事</h1>
   </div>
   <main id="view"></main>
-  <p class="foot">三样东西都不改你的命，只是给你一面镜子。<br>结果仅供娱乐，重大决定请信自己。</p>
+  <p class="disclaimer" id="foot">三样东西都不改你的命，只是给你一面镜子。<br>结果仅供娱乐，重大决定请信自己。</p>
 </div>
 <script>
 const __star = (() => {
@@ -480,7 +453,7 @@ return { MAJOR_ARCANA, MINOR_ARCANA, FULL_DECK, computeTarot };
 })();
 
 const { signOfDate, SIGNS, computeStar: computeStarFn } = __star
-const { computeNumerology } = __numerology
+const { computeNumerology, reduceNumber } = __numerology
 const { computeTarot } = __tarot
 
 /* ---------- 12 星座文案 ---------- */
@@ -499,253 +472,264 @@ const SIGN_TEXT = {
   '双鱼座': { bits: ['共情到会累', '活在想象里', '心软得快'], eye: '最好欺负，也最会心疼人', one: '你不是不现实，你是舍不得让现实赢。' },
 }
 
+const ELEMENT = { '白羊座':'火','狮子座':'火','射手座':'火', '金牛座':'土','处女座':'土','摩羯座':'土', '双子座':'风','天秤座':'风','水瓶座':'风', '巨蟹座':'水','天蝎座':'水','双鱼座':'水' }
+
+/* 元素配对：分数 + 判词 + 两条具体建议 */
+function elementPair(a, b){
+  const ea = ELEMENT[a], eb = ELEMENT[b]
+  const table = {
+    '火火': { sc: 88, word: '一起冲，也一起烧', adv: ['最怕两个人同时上头，吵架前谁来踩刹车，先说好。', '你们都不缺行动力，缺的是有人负责收尾。'] },
+    '土土': { sc: 86, word: '稳，也容易闷', adv: ['适合把日子过成一条直线，但别忘了偶尔出去一趟。', '两个人都憋着不说，事情只会越攒越大。'] },
+    '火土': { sc: 62, word: '一个想马上做，一个想再想想', adv: ['别催，也别拖，给对方一个明确的回复期限。', '他要的是快，你要的是对，先分清这一件是快重要还是对重要。'] },
+    '火风': { sc: 90, word: '你点火，他吹风', adv: ['事能做起来，最怕都觉得对方不够认真。', '兴奋的时候别许愿，冷静下来再定计划。'] },
+    '火水': { sc: 48, word: '火急水慢，最容易互相憋坏', adv: ['气头上别讲道理，隔一晚再谈，这句比什么都管用。', '他需要被接住，你需要被回应，两件事不冲突但要轮流来。'] },
+    '土风': { sc: 55, word: '一个要落地，一个要飞', adv: ['家务、钱、周末怎么过，这三样先谈一次，能省掉后面一半的架。', '别用「你太飘」和「你太闷」互相下结论。'] },
+    '土水': { sc: 88, word: '一个是岸，一个是河', adv: ['你能给他安全感，他能给你柔软的那部分。', '他的情绪不是无理取闹，只是想被先抱一下再讲原因。'] },
+    '风风': { sc: 84, word: '能聊到半夜，也能一起冷场', adv: ['最缺的是把想法落地的人，谁负责动手先说清。', '别用玩笑躲开正经事，你们俩都擅长这个。'] },
+    '风水': { sc: 60, word: '他讲感觉，你讲逻辑', adv: ['先承认一句「我不懂，但我在听」，比争对错有用。', '他不回消息不等于不在乎，可能只是被情绪淹了。'] },
+    '水水': { sc: 90, word: '互相都懂，所以也一起陷进去', adv: ['最怕两个人一起沉，谁都不肯先浮上来。', '难受的时候别互相猜，直接说「我现在需要什么」。'] },
+  }
+  return table[ea + eb] || table[eb + ea] || { sc: 70, word: '两个不一样的人，慢慢磨', adv: ['别急着改对方，先弄明白他为什么那样。', '吵架时先停十分钟，再说下一句。'] }
+}
+
+/* 数字配对：分数 + 一句话 */
+const NUM_PAIR = {
+  '12':7,'13':6,'14':6,'15':9,'16':7,'17':8,'18':5,'19':6,
+  '23':7,'24':8,'25':6,'26':7,'27':6,'28':9,'29':7,
+  '34':6,'35':8,'36':9,'37':7,'38':5,'39':8,
+  '45':4,'46':8,'47':7,'48':9,'49':7,
+  '56':7,'57':8,'58':5,'59':6,
+  '67':6,'68':6,'69':9,
+  '78':6,'79':7,
+  '89':5,
+}
+function numPair(a, b){
+  const x = a <= 9 ? a : reduceNumber(a), y = b <= 9 ? b : reduceNumber(b)
+  const k = [x, y].sort((p, q) => p - q).join('')
+  const sc = NUM_PAIR[k] || 6
+  return { sc: sc * 10 + 5, a: x, b: y }
+}
+
+const NUM_WORD = {
+  5: '你们节奏差得有点远，一个想稳下来，一个还在找方向。这不是错，但要有人先妥协。',
+  6: '能过，只是很多事得摊开说。你们俩都容易觉得「我不说你也该懂」。',
+  7: '磨合期不会短，但磨完之后很稳。前期别急着给关系下定义。',
+  8: '默契型，很多话不用说透。缺点是容易一起懒、一起躲。',
+  9: '很合。你们最像的地方是都知道分寸，最难的是有人先认真。',
+}
+
 const MONTHS = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']
 const MDAYS = [31,29,31,30,31,30,31,31,30,31,30,31]
+const NOW_Y = new Date().getFullYear()
 
-const state = { page: 'home', sign: null, num: null, tarot: null }
+const state = { page: 'home', report: null }
 const view = document.getElementById('view')
 const backBtn = document.getElementById('back')
+const foot = document.getElementById('foot')
 
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
-function dayOptions(m){
-  const n = MDAYS[m-1]
-  let o = ''
-  for (let d=1; d<=n; d++) o += '<option value="'+d+'">'+d+'日</option>'
-  return o
-}
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+function dayOpts(m, max){ const n = max || MDAYS[m-1]; let o=''; for (let d=1; d<=n; d++) o += '<option value="'+d+'">'+d+'日</option>'; return o }
+function yearOpts(sel){ let o=''; for (let y=NOW_Y; y>=NOW_Y-100; y--) o += '<option value="'+y+'"'+(y===sel?' selected':'')+'>'+y+'年</option>'; return o }
 
 function renderHome(){
   return `
   <div class="hero">
     <div class="kicker">三 分 钟 玄 学</div>
-    <h2>你生下来，<br>带了点什么<em>·</em></h2>
-    <p>不用注册，不用联网。填个字，答案就在手机上。</p>
+    <h2>你这份报告，<br>连<em>他</em>一起看</h2>
+    <p>填你自己的生日，出一份：星座、生命数字、今天该小心什么。<br>再填一个人的，就多一份「你们俩」——合不合、哪里最像、哪里最容易吵。</p>
   </div>
-  <div class="cards">
-    <button class="card" data-go="sign">
-      <div class="ico">✦</div>
-      <div><b>你的星座</b><span>生日一填，星座、性格、今天该小心什么</span></div>
-    </button>
-    <button class="card" data-go="num">
-      <div class="ico">№</div>
-      <div><b>生命数字</b><span>出生年月日，算你这辈子最硬的那个数</span></div>
-    </button>
-    <button class="card" data-go="tarot">
-      <div class="ico">🂠</div>
-      <div><b>抽三张牌</b><span>有事想不通，就让牌面替你说一句话</span></div>
-    </button>
-  </div>`
-}
 
-function renderSign(){
-  if (state.sign){
-    const r = state.sign
-    const t = SIGN_TEXT[r.sign.name] || { bits:[], eye:'', one:'' }
-    return `
-    <div class="result">
-      <div class="card-res">
-        <p class="subl">你 是</p>
-        <p class="sig">${esc(r.sign.name)}</p>
-        <div class="tagrow">
-          <span class="tag gold">${esc(r.sign.element)}</span>
-          <span class="tag">守护星 · ${esc(r.sign.planet)}</span>
-          <span class="tag">${esc(r.sign.range)}</span>
-        </div>
-      </div>
-      <div class="card-res">
-        <h3 class="sec">你身上最明显的三件事</h3>
-        <ul class="pinset">${t.bits.map(b=>'<li>'+esc(b)+'</li>').join('')}</ul>
-        <h3 class="sec">别人眼里的你</h3>
-        <p class="tone">${esc(t.eye)}。</p>
-        <h3 class="sec">合拍 / 容易吵</h3>
-        <div class="tagrow">
-          <span class="tag green">合拍 · ${esc(r.sign.compatible)}</span>
-        </div>
-        <p class="quote">${esc(t.one)}</p>
-      </div>
-      <div class="card-res">
-        <h3 class="sec" style="margin-top:0">今天（${esc(r.meta.date)}）</h3>
-        <p class="tone">${esc(r.daily.tone)}</p>
-        <div class="dimrow">
-          ${r.daily.dims.map(d=>'<div class="dim"><i>'+esc(d.name)+'</i><b>'+esc(d.text)+'</b></div>').join('')}
-        </div>
-        <div class="tagrow" style="margin-top:16px">
-          <span class="tag gold">幸运色 · ${esc(r.daily.luckyColor)}</span>
-          <span class="tag gold">幸运数 · ${r.daily.luckyNumber}</span>
-        </div>
-      </div>
-      <div class="share">长按结果卡保存图 · 发给最像这个星座的人</div>
-      <button class="btn ghost" data-reset style="margin-top:16px">换个人再测</button>
-      <p class="disclaimer">星座档案为静态天文口径；当日基调按日期生成，纯娱乐向。</p>
-    </div>`
-  }
-  return `
-  <div class="form">
-    <label>你哪一天生的（公历）</label>
+  <div class="block">
+    <div class="ttl">第一步 · 我</div>
     <div class="row">
+      <select id="sy" style="flex:1.4">${yearOpts(1998)}</select>
       <select id="sm">${MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('')}</select>
-      <select id="sd">${dayOptions(1)}</select>
+      <select id="sd">${dayOpts(1)}</select>
     </div>
-    <button class="btn" id="signGo">看我的星座</button>
-    <p class="err hide" id="signErr"></p>
-  </div>`
-}
+    <p class="hint">填公历生日，不知道也没关系，按身份证上的算。</p>
+  </div>
 
-function renderNum(){
-  if (state.num){
-    const r = state.num
-    const [life, birth, att] = r.numbers
-    return `
-    <div class="result">
-      <div class="card-res">
-        <p class="subl">生命路径数</p>
-        <div class="big"><span class="n">${life.number}</span><span class="u">${life.master ? '主 数' : 'LIFE PATH'}</span></div>
-        <p class="tone">${esc(life.meaning)}</p>
-      </div>
-      <div class="card-res">
-        <h3 class="sec" style="margin-top:0">生日数 · ${birth.number}</h3>
-        <p class="tone">${esc(birth.meaning)}</p>
-        <h3 class="sec">态度数 · ${att.number}</h3>
-        <p class="tone">${esc(att.meaning)}</p>
-        <p class="quote">生命路径数决定你走哪条路，生日数决定你拿什么走，态度数决定别人第一眼看到什么。</p>
-      </div>
-      <div class="share">长按结果卡保存图 · 发给同一个数的人</div>
-      <button class="btn ghost" data-reset style="margin-top:16px">换个生日再算</button>
-      <p class="disclaimer">${esc(r.meta.birth)} · 西方数字学通行口径，纯算法推演，不含命定断言。</p>
-    </div>`
-  }
-  const y = new Date().getFullYear()
-  let yrs = ''
-  for (let i=y; i>=y-100; i--) yrs += '<option value="'+i+'">'+i+'年</option>'
-  return `
-  <div class="form">
-    <label>你的出生年月日（公历）</label>
-    <div class="row" style="margin-bottom:10px">
-      <select id="ny" style="flex:1.3">${yrs}</select>
-    </div>
+  <div class="block">
+    <div class="ttl">第二步 · 他（可选，不填就只算你自己）</div>
     <div class="row">
-      <select id="nm">${MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('')}</select>
-      <select id="nd">${dayOptions(1)}</select>
+      <select id="oy" style="flex:1.4"><option value="">不知道</option>${yearOpts()}</select>
+      <select id="om"><option value="">月</option>${MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('')}</select>
+      <select id="od"><option value="">日</option>${dayOpts(1)}</select>
     </div>
-    <button class="btn" id="numGo">算我的数字</button>
-    <p class="err hide" id="numErr"></p>
-  </div>`
+    <p class="hint">只知道星座也行，下面直接选。</p>
+    <div class="row" style="margin-top:8px">
+      <select id="os">
+        <option value="">不知道生日？直接选他的星座</option>
+        ${SIGNS.map(s=>'<option value="'+s.name+'">'+s.name+'</option>').join('')}
+      </select>
+    </div>
+  </div>
+
+  <button class="btn" id="go">生成我的报告</button>
+  <p class="err hide" id="err"></p>
+  <div class="share" style="margin-top:18px">报告不用登录、不用联网，算完就在这台手机上。</div>`
 }
 
-function renderTarot(){
-  if (state.tarot){
-    const r = state.tarot
-    return `
-    <div class="result">
-      <div class="card-res">
-        <h3 class="sec" style="margin-top:0">你问的事</h3>
-        <p class="tone">${esc(r.meta.question)}</p>
+function renderReport(){
+  const r = state.report
+  const me = r.me
+  const t = SIGN_TEXT[me.sign.name] || { bits: [], eye: '', one: '' }
+  const meNum = r.meNum
+  const life = meNum.numbers[0]
+
+  let html = `
+  <div class="res">
+    <div class="c">
+      <div class="head"><span class="lab">你 是</span><span class="sc">${r.date}</span></div>
+      <p class="bigth">${esc(me.sign.name)}</p>
+      <div class="tagrow">
+        <span class="tag g">${esc(me.sign.element)}</span>
+        <span class="tag">守护星 · ${esc(me.sign.planet)}</span>
+        <span class="tag">${esc(me.sign.range)}</span>
       </div>
-      <div class="card-res">
-        <h3 class="sec" style="margin-top:0">三张牌</h3>
-        ${r.cards.map(c=>`
-          <div class="cardline">
-            <div class="pos">${esc(c.position)}</div>
-            <div class="body">
-              <div class="nm">${esc(c.name)}<i>${esc(c.orientation)}</i></div>
-              <div class="kw">${esc(c.keyword)}</div>
-              <div class="tx">${esc(c.text)}</div>
-            </div>
-          </div>`).join('')}
+      <h3 class="sec">你身上最明显的三件事</h3>
+      <ul class="pinset">${t.bits.map(b=>'<li>'+esc(b)+'</li>').join('')}</ul>
+      <h3 class="sec">别人眼里的你</h3>
+      <p class="tone">${esc(t.eye)}。</p>
+      <p class="quote">${esc(t.one)}</p>
+    </div>
+
+    <div class="c">
+      <div class="head"><span class="lab">生命数字</span><span class="sc">LIFE PATH</span></div>
+      <div class="numline">
+        <div class="numbox"><b>${life.number}</b><i>生命路径数${life.master ? ' · 主数' : ''}</i></div>
+        <div class="numbox"><b>${meNum.numbers[1].number}</b><i>生日数</i></div>
+        <div class="numbox"><b>${meNum.numbers[2].number}</b><i>态度数</i></div>
       </div>
-      <div class="share">长按保存 · 过一周再看一遍，牌是照时间的</div>
-      <button class="btn ghost" data-reset style="margin-top:16px">换个问题再抽</button>
-      <p class="disclaimer">${esc(r.disclaimer || '塔罗为娱乐向引导工具，牌面不预示命运。')}</p>
+      <p class="tone">${esc(life.meaning)}</p>
+      <h3 class="sec">生日数 · ${meNum.numbers[1].number}</h3>
+      <p class="tone">${esc(meNum.numbers[1].meaning)}</p>
+      <h3 class="sec">态度数 · ${meNum.numbers[2].number}</h3>
+      <p class="tone">${esc(meNum.numbers[2].meaning)}</p>
+    </div>
+
+    <div class="c">
+      <div class="head"><span class="lab">今 天</span><span class="sc">${r.date}</span></div>
+      <p class="tone">${esc(me.daily.tone)}</p>
+      <div class="dimrow">
+        ${me.daily.dims.map(d=>'<div class="dim"><i>'+esc(d.name)+'</i><b>'+esc(d.text)+'</b></div>').join('')}
+      </div>
+      <div class="tagrow" style="margin-top:14px">
+        <span class="tag g">幸运色 · ${esc(me.daily.luckyColor)}</span>
+        <span class="tag g">幸运数 · ${me.daily.luckyNumber}</span>
+      </div>
+    </div>`
+
+  if (r.pair) {
+    const p = r.pair
+    html += `
+    <div class="c">
+      <div class="head"><span class="lab">你 们 俩</span><span class="sc">${esc(p.otherName)}</span></div>
+      <p class="sub" style="margin-bottom:14px">${esc(me.sign.name)} × ${esc(p.otherName)} · ${esc(p.ea)} × ${esc(p.eb)}</p>
+      <div class="score"><div class="v">${p.total}</div><div class="d">${esc(p.word)}</div></div>
+      <div class="baro"><i style="width:${p.total}%"></i></div>
+      <h3 class="sec">最像的地方</h3>
+      <p class="tone">${esc(p.like)}</p>
+      <h3 class="sec">最容易吵的地方</h3>
+      <p class="tone">${esc(p.clash)}</p>
+      <h3 class="sec">三条相处建议</h3>
+      <ul class="adv">${p.adv.map(a=>'<li>'+esc(a)+'</li>').join('')}</ul>
+    </div>
+
+    <div class="c">
+      <div class="head"><span class="lab">数字合不合</span><span class="sc">${p.numA} × ${p.numB}</span></div>
+      <p class="tone">${esc(p.numWord)}</p>
+      <div class="baro" style="margin-top:14px"><i style="width:${p.numSc}%"></i></div>
+      <p class="sub" style="margin-top:8px">数字契合度 ${p.numSc} / 100</p>
+    </div>`
+  } else {
+    html += `
+    <div class="c">
+      <div class="head"><span class="lab">想 看 你 们 俩</span><span class="sc">可选</span></div>
+      <p class="tone">这份报告只算了你自己。回去填上另一个人的生日（或直接选他的星座），会多出一整段：你们合不合、哪里最像、哪里最容易吵、三条建议。</p>
+      <button class="btn ghost" data-again style="margin-top:18px">加一个人再算</button>
     </div>`
   }
-  return `
-  <div class="form">
-    <label>你最近在想的事（一句话就够了）</label>
-    <input type="text" id="tq" placeholder="比如：这工作要不要辞" maxlength="40">
-    <p class="subl" style="margin-top:10px;font-size:12.5px">不填也可以，那就抽一张今天专属的牌。</p>
-    <button class="btn" id="tarotGo">抽牌</button>
-    <p class="err hide" id="tarotErr"></p>
+
+  html += `
+    <div class="share">长按屏幕 → 存成图片 · 发给那个也被算的人</div>
+    <button class="btn ghost" data-again style="margin-top:14px">重新算一份</button>
+    <p class="disclaimer">星座为静态天文口径，数字为西方数字学通行口径，当日基调按日期生成。<br>三样都不改你的命，仅供娱乐。</p>
   </div>`
+  return html
 }
 
 function render(){
-  const onHome = state.page === 'home'
-  backBtn.classList.toggle('hide', onHome)
-  if (state.page === 'home') view.innerHTML = renderHome()
-  else if (state.page === 'sign') view.innerHTML = renderSign()
-  else if (state.page === 'num') view.innerHTML = renderNum()
-  else view.innerHTML = renderTarot()
+  const home = state.page === 'home'
+  backBtn.classList.toggle('hide', home)
+  foot.classList.toggle('hide', !home)
+  view.innerHTML = home ? renderHome() : renderReport()
   window.scrollTo({ top: 0, behavior: 'instant' })
 }
 
-backBtn.addEventListener('click', () => {
-  if (state.page === 'sign' && state.sign) { state.sign = null; render(); return }
-  if (state.page === 'num' && state.num) { state.num = null; render(); return }
-  if (state.page === 'tarot' && state.tarot) { state.tarot = null; render(); return }
-  state.page = 'home'; render()
-})
-
-document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-go],[data-reset]')
-  if (!t) return
-  if (t.dataset.go){ state.page = t.dataset.go; render(); return }
-  if (t.hasAttribute('data-reset')){
-    state.sign = state.num = state.tarot = null; render()
-  }
-})
+backBtn.addEventListener('click', () => { state.page = 'home'; state.report = null; render() })
 
 document.addEventListener('change', (e) => {
-  if (e.target.id === 'sm' || e.target.id === 'nm'){
-    const dSel = document.getElementById(e.target.id === 'sm' ? 'sd' : 'nd')
-    if (dSel) dSel.innerHTML = dayOptions(Number(e.target.value))
+  const id = e.target.id
+  if (id === 'sm' || id === 'om'){
+    const dSel = document.getElementById(id === 'sm' ? 'sd' : 'od')
+    if (dSel) dSel.innerHTML = dayOpts(Number(e.target.value))
   }
 })
 
 document.addEventListener('click', (e) => {
-  if (e.target.id === 'signGo'){
-    const m = Number(document.getElementById('sm').value)
-    const d = Number(document.getElementById('sd').value)
-    const r = computeStar(m, d)
-    if (!r){ show('signErr', '这个日期没有对应星座，换个日子'); return }
-    state.sign = r; render()
-  }
-  if (e.target.id === 'numGo'){
-    const y = Number(document.getElementById('ny').value)
-    const m = Number(document.getElementById('nm').value)
-    const d = Number(document.getElementById('nd').value)
+  const t = e.target.closest('[data-again]')
+  if (t){ state.page = 'home'; state.report = null; render(); return }
+
+  if (e.target.id === 'go'){
     try {
-      state.num = computeNumerology({ year: y, month: m, day: d })
-      render()
-    } catch (err){ show('numErr', err.message) }
-  }
-  if (e.target.id === 'tarotGo'){
-    const q = document.getElementById('tq').value.trim()
-    try {
-      const r = q
-        ? computeTarot({ mode: 'three', question: q })
-        : computeTarot({ mode: 'daily' })
-      if (!q){
-        // 每日一牌转成三张同一天的展示
-        state.tarot = { meta: { question: '今天' }, cards: [{ position: '今日', ...r.card }], disclaimer: r.disclaimer }
-      } else {
-        state.tarot = r
+      const sy = Number(document.getElementById('sy').value)
+      const sm = Number(document.getElementById('sm').value)
+      const sd = Number(document.getElementById('sd').value)
+      const oy = document.getElementById('oy').value
+      const om = document.getElementById('om').value
+      const od = document.getElementById('od').value
+      const os = document.getElementById('os').value
+
+      const me = computeStar(sy, sm, sd)
+      if (!me) { showErr('这个生日没算出来，检查一下月份和日期'); return }
+      const meNum = computeNumerology({ year: sy, month: sm, day: sd })
+
+      let pair = null
+      if (os){
+        const other = SIGN_BY_NAME(os)
+        pair = buildPair(me, other, null, meNum)
+      } else if (om && od){
+        const oyN = oy ? Number(oy) : sy
+        const other = computeStar(oyN, Number(om), Number(od))
+        if (other){
+          const otherNum = computeNumerology({ year: oyN, month: Number(om), day: Number(od) })
+          pair = buildPair(me, other, otherNum, meNum)
+        }
       }
+
+      state.report = { me, meNum, pair, date: todayStr() }
+      state.page = 'report'
       render()
-    } catch (err){ show('tarotErr', err.message) }
+    } catch (err){ showErr(err.message || '算不出来，换个日期试试') }
   }
 })
 
-function show(id, msg){
-  const el = document.getElementById(id)
+function showErr(m){
+  const el = document.getElementById('err')
   if (!el) return
-  el.textContent = msg
+  el.textContent = m
   el.classList.remove('hide')
 }
 
-/* 星座计算：用当前年份拼出全日期喂给引擎（星座只看月日） */
-function computeStar(m, d){
-  const y = new Date().getFullYear()
-  const p = n => String(n).padStart(2, '0')
+function todayStr(){
+  const d = new Date(); const p = n => String(n).padStart(2,'0')
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate())
+}
+
+/* 用当前年份拼日期喂引擎（星座只看月日） */
+function computeStar(y, m, d){
+  const p = n => String(n).padStart(2,'0')
   try {
     const r = computeStarFn(y + '-' + p(m) + '-' + p(d))
     if (r && r.sign) return r
@@ -755,10 +739,27 @@ function computeStar(m, d){
   return { sign: s, meta: { date: todayStr() }, daily: { tone: '今天先喘口气，别急着下结论。', dims: [], luckyColor: '米白', luckyNumber: 7 } }
 }
 
-function todayStr(){
-  const dt = new Date()
-  const p = n => String(n).padStart(2,'0')
-  return dt.getFullYear() + '-' + p(dt.getMonth()+1) + '-' + p(dt.getDate())
+function SIGN_BY_NAME(n){ return { sign: (SIGNS || []).find(s => s.name === n) || SIGNS[0] } }
+
+function buildPair(me, other, otherNum, meNum){
+  const a = me.sign.name, b = other.sign.name
+  const ea = ELEMENT[a], eb = ELEMENT[b]
+  const ep = elementPair(a, b)
+  const numA = meNum.numbers[0].number
+  const numB = otherNum ? otherNum.numbers[0].number : numA
+  const np = numPair(numA, numB)
+  const total = Math.round(ep.sc * 0.6 + np.sc * 0.4)
+  const sameEl = ea === eb
+  const like = sameEl
+    ? '你们都是' + ea + '象——他不用解释你就懂，你想要什么他也知道。这种默契很难得。'
+    : '你们一个' + ea + '一个' + eb + '：' + (ep.word) + '。互补的地方比想象中多，前提是别嫌弃对方和你不一样。'
+  const clash = ep.adv[0] + (ep.adv[1] ? '' : '')
+  return {
+    otherName: b, ea, eb, total, word: ep.word,
+    like, clash: ep.adv[0],
+    adv: ep.adv.concat([ '你适合在' + (ea === '火' || ea === '风' ? '行动前' : '情绪上') + '先开口一次，别等对方猜。' ]),
+    numA, numB, numSc: np.sc, numWord: NUM_WORD[Math.round(np.sc / 10)] || NUM_WORD[6]
+  }
 }
 
 render()
