@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>你是什么动物 | 16 道题测出你的野生人格 v2</title>
-<!-- v2（2026-12-13）：新增第 5 维 L（独处）+ 新原型考拉 + 7 道题加「独处型」选项 -->
+<title>你是什么动物 | 18 道题测出你的野生人格 v3</title>
+<!-- v3（2026-12-13）：题 16→18；每题补「一个人待着 / 不想出门」选项（他 m00563 要的）；开屏改 9 种原型 -->
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -52,6 +52,11 @@
   .opt:active { transform: scale(.99); }
   .opt.sel { border-color: #c15b3c; background: #fdf3ee; }
   .opt b { color: #c15b3c; font-weight: 600; flex: 0 0 auto; }
+  .back {
+    align-self: flex-start; border: none; background: none; color: #a08a76;
+    font-size: 14px; font-family: inherit; padding: 0; margin: 0 0 16px; cursor: pointer;
+  }
+  .back:active { color: #c15b3c; }
 
   /* 结果 */
   #result { flex: 1; }
@@ -81,11 +86,11 @@
   <section id="intro">
     <div class="kicker">野 生 人 格 测 试</div>
     <h1>你是什么<em>动物</em></h1>
-    <p class="lead">16 道生活题，没有标准答案。<br>选你第一反应会做的那件事，别选你觉得「应该」做的。</p>
+    <p class="lead">18 道生活题，没有标准答案。<br>选你第一反应会做的那件事，别选你觉得「应该」做的。<br>有些题可以选「就想一个人待着」，那也算答案。</p>
     <div class="meta">
-      <span class="pill">16 题</span>
+      <span class="pill">18 题</span>
       <span class="pill">约 2 分钟</span>
-      <span class="pill">8 种野生人格</span>
+      <span class="pill">9 种野生人格</span>
     </div>
     <button class="btn" id="startBtn">开始测</button>
     <p class="note">测完给你一张结果卡，可以截图保存</p>
@@ -96,6 +101,7 @@
       <div class="bar"><i id="barFill"></i></div>
       <div class="count" id="count">1/16</div>
     </div>
+    <button class="back hide" id="prevBtn">← 上一题（选错了可以回去重选）</button>
     <div class="qnum" id="qnum">01</div>
     <h2 class="qtext" id="qtext">题目</h2>
     <div class="opts" id="opts"></div>
@@ -140,22 +146,26 @@ var QUIZ = [
   { q: "走进一个一个人都不认识的聚会", o: [
     { t: "主动找人聊，反正都一样尴尬", s: { S: 2, A: 1 } },
     { t: "找个角落站着，先看一圈", s: { O: 1, E: 1 } },
-    { t: "找到那个看起来最像自己的人", s: { E: 2 } }
+    { t: "找到那个看起来最像自己的人", s: { E: 2 } },
+    { t: "待十来分钟，找个借口走，不如回家待着", s: { L: 2 } }
   ]},
   { q: "朋友临时说要改约", o: [
     { t: "正好，我本来还有别的事", s: { O: 2 } },
     { t: "行吧，那重新约个时间", s: { E: 2 } },
-    { t: "有点扫兴，下次我也不留那么满了", s: { A: 2 } }
+    { t: "有点扫兴，下次我也不留那么满了", s: { A: 2 } },
+    { t: "其实松了口气，本来就不太想出门", s: { L: 2 } }
   ]},
   { q: "你手机相册里最多的是", o: [
     { t: "和别人的合照、聊天截图", s: { S: 2, E: 1 } },
     { t: "路上随手拍的天、云、街", s: { A: 2 } },
-    { t: "资料、备忘、要用的东西", s: { O: 2 } }
+    { t: "资料、备忘、要用的东西", s: { O: 2 } },
+    { t: "猫、狗、天空，全存着自己看", s: { L: 1, A: 1 } }
   ]},
   { q: "排队排了半小时，才发现排错队", o: [
     { t: "换队，骂一句就完了", s: { A: 2 } },
     { t: "都排这么久了，先排完这个再说", s: { O: 2, E: 1 } },
-    { t: "拉个人问一下到底哪队才是对的", s: { S: 2, E: 1 } }
+    { t: "拉个人问一下到底哪队才是对的", s: { S: 2, E: 1 } },
+    { t: "算了，直接走人，今天不排了", s: { L: 2, A: 1 } }
   ]},
   { q: "半夜三点睡不着，你在", o: [
     { t: "爬起来干点正事", s: { O: 2 } },
@@ -166,12 +176,14 @@ var QUIZ = [
   { q: "老板说「这个东西下周给我」", o: [
     { t: "当天就列个计划", s: { O: 2 } },
     { t: "先放几天，最后两晚搞定", s: { A: 2 } },
-    { t: "先问问别人都是怎么做的", s: { S: 2, E: 1 } }
+    { t: "先问问别人都是怎么做的", s: { S: 2, E: 1 } },
+    { t: "嘴上答应，心里想着「到时候再说」", s: { A: 1, L: 1 } }
   ]},
   { q: "有人当面说你这件事做错了", o: [
     { t: "先听他说完，再想对不对", s: { O: 2, E: 1 } },
     { t: "当场把话说清楚", s: { A: 2 } },
-    { t: "心里不舒服，嘴上说没事", s: { E: 2 } }
+    { t: "心里不舒服，嘴上说没事", s: { E: 2 } },
+    { t: "不争了，心里记一笔，以后少来往", s: { L: 2 } }
   ]},
   { q: "到了一个陌生城市，你先去哪儿", o: [
     { t: "找本地人问，哪家好吃", s: { S: 2, E: 1 } },
@@ -188,7 +200,8 @@ var QUIZ = [
   { q: "朋友失恋了来找你", o: [
     { t: "先陪他坐着，不说话也行", s: { E: 2 } },
     { t: "帮他一条条分析到底哪儿出了问题", s: { O: 2 } },
-    { t: "拉他出去，喝一顿、走一圈", s: { S: 2, A: 1 } }
+    { t: "拉他出去，喝一顿、走一圈", s: { S: 2, A: 1 } },
+    { t: "说「来我这住几天」，但别指望我会聊", s: { L: 1, E: 1 } }
   ]},
   { q: "只能选一个，你要", o: [
     { t: "一个红包", s: { O: 2 } },
@@ -205,18 +218,33 @@ var QUIZ = [
   { q: "你更怕哪一种", o: [
     { t: "一辈子就这样过完了", s: { A: 2 } },
     { t: "身边的人一个一个走掉", s: { E: 2 } },
-    { t: "事情失控，计划全被打乱", s: { O: 2 } }
+    { t: "事情失控，计划全被打乱", s: { O: 2 } },
+    { t: "一辈子都在按别人的安排过", s: { L: 2 } }
   ]},
   { q: "群里有人发起周末集体活动", o: [
     { t: "第一个回「我去」", s: { S: 2 } },
     { t: "先看看都有谁去", s: { E: 1, O: 1 } },
-    { t: "我提议换个更好玩的", s: { A: 2, S: 1 } }
+    { t: "我提议换个更好玩的", s: { A: 2, S: 1 } },
+    { t: "先装没看见，过两天再说", s: { L: 2 } },
+    { t: "直接说「这次我不去了」，不解释", s: { L: 2, A: 1 } }
   ]},
   { q: "你觉得最舒服的时刻是", o: [
     { t: "一堆人挤在一块，吵吵闹闹", s: { S: 2, E: 1 } },
     { t: "一个人把一件事从0做完", s: { O: 2 } },
     { t: "在路上，还不知道下一站是哪儿", s: { A: 2 } },
     { t: "一个人在家，一天什么都没发生", s: { L: 3 } }
+  ]},
+  { q: "说实话，你一周有几天是不出门的", o: [
+    { t: "基本天天出门，待不住", s: { S: 2, A: 1 } },
+    { t: "三四天，看有没有人约", s: { A: 1, S: 1 } },
+    { t: "一两天，有正事才出去", s: { O: 1, L: 1 } },
+    { t: "可以好几天不出门，有网有外卖就行", s: { L: 3 } }
+  ]},
+  { q: "有人问「周末干嘛了」，你一般怎么回", o: [
+    { t: "照实说，顺便反问对方", s: { S: 2 } },
+    { t: "「没干嘛」，其实躺了两天", s: { L: 2 } },
+    { t: "看是谁问的，不熟就随便答一句", s: { S: 1, E: 1 } },
+    { t: "说个大概，具体的不想说", s: { O: 1, L: 1 } }
   ]}
 ];
 
@@ -285,7 +313,7 @@ var TYPES = [
     advice: "一个人也能过，这话是真的。但偶尔让人进来坐十分钟，也不算打扰。" }
 ];
 
-var state = { i: 0, score: { S: 0, A: 0, O: 0, E: 0, L: 0 } };
+var state = { i: 0, score: { S: 0, A: 0, O: 0, E: 0, L: 0 }, picks: [] };
 
 var $ = function (id) { return document.getElementById(id); };
 
@@ -297,6 +325,8 @@ function show(id) {
 
 function renderQ() {
   var q = QUIZ[state.i];
+  var prev = $("prevBtn");
+  if (state.i > 0) { prev.classList.remove("hide"); } else { prev.classList.add("hide"); }
   $("count").textContent = (state.i + 1) + "/" + QUIZ.length;
   $("barFill").style.width = (state.i / QUIZ.length * 100) + "%";
   $("qnum").textContent = state.i + 1 < 10 ? "0" + (state.i + 1) : String(state.i + 1);
@@ -305,10 +335,14 @@ function renderQ() {
   box.innerHTML = "";
   q.o.forEach(function (opt) {
     var b = document.createElement("button");
+    if (state.picks[state.i] === opt.s) { b.classList.add("sel"); }
     b.className = "opt";
     b.innerHTML = '<b>·</b><span></span>';
     b.querySelector("span").textContent = opt.t;
     b.addEventListener("click", function () {
+      var old = state.picks[state.i];
+      if (old && old !== opt.s) { Object.keys(old).forEach(function (k) { state.score[k] -= old[k]; }); }
+      state.picks[state.i] = opt.s;
       b.classList.add("sel");
       Object.keys(opt.s).forEach(function (k) { state.score[k] += opt.s[k]; });
       setTimeout(function () {
@@ -362,13 +396,21 @@ function renderResult(t) {
   show("result");
 }
 
+$("prevBtn").addEventListener("click", function () {
+  if (state.i <= 0) { return; }
+  state.i--;
+  var p = state.picks[state.i];
+  if (p) { Object.keys(p).forEach(function (k) { state.score[k] -= p[k]; }); }
+  renderQ();
+});
+
 $("startBtn").addEventListener("click", function () {
-  state = { i: 0, score: { S: 0, A: 0, O: 0, E: 0, L: 0 } };
+  state = { i: 0, score: { S: 0, A: 0, O: 0, E: 0, L: 0 }, picks: [] };
   renderQ();
   show("quiz");
 });
 $("againBtn").addEventListener("click", function () {
-  state = { i: 0, score: { S: 0, A: 0, O: 0, E: 0, L: 0 } };
+  state = { i: 0, score: { S: 0, A: 0, O: 0, E: 0, L: 0 }, picks: [] };
   show("intro");
 });
 
