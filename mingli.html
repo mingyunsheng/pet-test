@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12101a">
-<title>命里那点事 · 一个人一份报告</title>
+<title>命里那点事 · 先答六句，再算你的命</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -23,23 +23,30 @@
   .hide{display:none!important}
   .hero{padding:30px 2px 22px}
   .hero .kicker{font-size:12px;letter-spacing:.34em;color:#7d7595;margin-bottom:14px}
-  .hero h2{font-size:30px;line-height:1.28;margin:0 0 12px;font-weight:800}
+  .hero h2{font-size:29px;line-height:1.3;margin:0 0 12px;font-weight:800}
   .hero h2 em{font-style:normal;color:#d9a373}
   .hero p{margin:0;color:#9a92b4;font-size:14.5px;line-height:1.7}
   .block{margin-top:20px}
   .block .ttl{font-size:12.5px;color:#8d86a8;letter-spacing:.16em;margin-bottom:10px}
   .hint{font-size:12.5px;color:#6f6888;margin-top:8px;line-height:1.6}
   .row{display:flex;gap:8px}
-  select,input[type=text]{
-    width:100%;padding:13px 13px;border-radius:12px;border:1px solid #332d47;
-    background:#221d31;color:#ece8f5;font-size:16px;font-family:inherit;outline:none;
-    appearance:none;-webkit-appearance:none;
-  }
+  select,input[type=text]{width:100%;padding:13px 13px;border-radius:12px;border:1px solid #332d47;background:#221d31;color:#ece8f5;font-size:16px;font-family:inherit;outline:none;appearance:none;-webkit-appearance:none}
   select:focus,input:focus{border-color:#6f5f9e}
   .btn{display:block;width:100%;margin-top:26px;padding:16px;border-radius:14px;border:none;background:linear-gradient(135deg,#c9805c,#a95f43);color:#fff;font-size:16.5px;font-weight:600;font-family:inherit;cursor:pointer;letter-spacing:.04em}
   .btn:active{transform:scale(.985);filter:brightness(.94)}
   .btn.ghost{background:none;border:1px solid #3a3350;color:#a79fc0;font-weight:500}
   .err{color:#e07070;font-size:13.5px;margin-top:14px;line-height:1.6}
+  /* quiz */
+  .qwrap{padding-top:10px}
+  .qbar{display:flex;gap:5px;margin-bottom:22px}
+  .qbar i{flex:1;height:3px;border-radius:2px;background:#2c2741}
+  .qbar i.on{background:#c9805c}
+  .qmeta{font-size:12px;color:#7d7595;letter-spacing:.18em;margin-bottom:12px}
+  .qtext{font-size:21.5px;font-weight:700;line-height:1.45;margin:0 0 22px}
+  .opt{display:block;width:100%;text-align:left;padding:16px 18px;margin:0 0 10px;border-radius:14px;border:1px solid #332d47;background:#1c1926;color:#ece8f5;font-size:16px;font-family:inherit;line-height:1.5;cursor:pointer;transition:all .14s}
+  .opt:active{transform:scale(.99);border-color:#c9805c;background:#241f30}
+  .opt span{color:#8d86a8;font-size:12.5px;margin-left:6px}
+  /* result */
   .res{margin-top:14px;animation:fade .4s ease}
   @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .c{background:#1a1726;border:1px solid #2c2741;border-radius:20px;padding:22px 19px;margin-bottom:13px}
@@ -51,8 +58,6 @@
   .tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
   .tag{font-size:12.5px;padding:5px 11px;border-radius:20px;background:#241f34;color:#b3aacd;border:1px solid #322b47}
   .tag.g{color:#e0b184;border-color:#4a382b;background:#241d1a}
-  .tag.ok{color:#8fcfa8;border-color:#254635;background:#182420}
-  .tag.no{color:#e09a9a;border-color:#4a2b2b;background:#241818}
   h3.sec{font-size:12.5px;color:#8d86a8;letter-spacing:.14em;margin:22px 0 10px;font-weight:500}
   .pinset{list-style:none;padding:0;margin:0}
   .pinset li{margin:0 0 10px;padding-left:18px;position:relative;font-size:15.5px;line-height:1.6}
@@ -72,7 +77,7 @@
   .score .d{flex:1;font-size:14px;color:#b9b1cf;line-height:1.6}
   .baro{height:5px;border-radius:3px;background:#241f34;overflow:hidden;margin:0 0 16px}
   .baro i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#a95f43,#e0b184)}
-  .adv{margin:8px 0 0}
+  .adv{list-style:none;padding:0;margin:8px 0 0}
   .adv li{margin:0 0 9px;padding-left:18px;position:relative;font-size:15px;line-height:1.65;color:#cfc4e0}
   .adv li:before{content:"·";position:absolute;left:5px;top:-2px;color:#a95f43;font-size:20px;font-weight:700}
   .tl{padding:14px 0;border-bottom:1px solid #262135}
@@ -459,11 +464,10 @@ function computeTarot(input) {
 return { MAJOR_ARCANA, MINOR_ARCANA, FULL_DECK, computeTarot };
 })();
 
-const { signOfDate, SIGNS, computeStar: computeStarFn } = __star
+const { SIGNS, computeStar: computeStarFn } = __star
 const { computeNumerology, reduceNumber } = __numerology
 const { computeTarot } = __tarot
 
-/* ---------- 12 星座文案 ---------- */
 const SIGN_TEXT = {
   '白羊座': { bits: ['先动了再说', '火来得快去得也快', '没人看见会难受'], eye: '像个一直在开机的人', one: '你不是脾气大，你是话全放在脸上。' },
   '金牛座': { bits: ['认准的事不轻易改', '吃好睡好就是安全感', '慢，但没退过'], eye: '最难约，也最靠得住的那个', one: '你不是慢，你是不想白走一趟。' },
@@ -481,7 +485,74 @@ const SIGN_TEXT = {
 
 const ELEMENT = { '白羊座':'火','狮子座':'火','射手座':'火', '金牛座':'土','处女座':'土','摩羯座':'土', '双子座':'风','天秤座':'风','水瓶座':'风', '巨蟹座':'水','天蝎座':'水','双鱼座':'水' }
 
-/* 元素配对：分数 + 判词 + 两条具体建议 */
+/* ---------- 六道题 ---------- */
+const QUIZ = [
+  { q: '最近最常在你脑子里转的，是哪一件？', opts: [
+    { t: '工作、钱、下一步', k: 'q1a' },
+    { t: '一段关系，或某个人', k: 'q1b' },
+    { t: '家里的事', k: 'q1c' },
+    { t: '我自己到底想要什么', k: 'q1d' },
+  ]},
+  { q: '别人最常说你什么？', opts: [
+    { t: '想太多', k: 'q2a' },
+    { t: '太较真', k: 'q2b' },
+    { t: '太软，不会拒绝', k: 'q2c' },
+    { t: '太冷，不好接近', k: 'q2d' },
+  ]},
+  { q: '要做一个决定的时候，你一般？', opts: [
+    { t: '先做了再说', k: 'q3a' },
+    { t: '想清楚再动', k: 'q3b' },
+    { t: '问一圈人', k: 'q3c' },
+    { t: '拖到不能再拖', k: 'q3d' },
+  ]},
+  { q: '发出去的消息，对方半天不回，你会？', opts: [
+    { t: '直接再问一句', k: 'q4a' },
+    { t: '自己琢磨他什么意思', k: 'q4b' },
+    { t: '等着，看谁先开口', k: 'q4c' },
+    { t: '算了，不问了', k: 'q4d' },
+  ]},
+  { q: '这几种，你最怕哪一种？', opts: [
+    { t: '被忽视，好像不存在', k: 'q5a' },
+    { t: '被安排，被控制', k: 'q5b' },
+    { t: '被误解，被说成另一个人', k: 'q5c' },
+    { t: '一个人，没人真的懂', k: 'q5d' },
+  ]},
+  { q: '如果现在能改一件事，你选哪个？', opts: [
+    { t: '换个环境，重新开始', k: 'q6a' },
+    { t: '改掉一个早就想改的习惯', k: 'q6b' },
+    { t: '跟一个人把话说清楚', k: 'q6c' },
+    { t: '还没想好', k: 'q6d' },
+  ]},
+]
+
+const VERDICT = {
+  q1a: '钱和工作这两件事最近压在你肩上，你不是想赢，是想喘口气。',
+  q1b: '有一段关系在占你的脑子，可能连你自己都没承认有多在意。',
+  q1c: '家里的事你嘴上不说，心里一直挂着。',
+  q1d: '你问的不是去哪，是「我到底想怎么样」——这个问题最近开始咬人。',
+  q2a: '别人只看到你安静，看不到你脑子里已经把事情演了三遍。',
+  q2b: '你不是爱较真，你是受不了「差不多」。',
+  q2c: '你退让是习惯，不是认输。',
+  q2d: '你不是没感情，你是把话省着说。',
+  q3a: '所以你常有一句「早知道慢一步」。',
+  q3b: '你想得比谁都远，也常被自己拖住。',
+  q3c: '你缺的不是主意，是有人替你说一句「就这么办」。',
+  q3d: '最后十分钟的你，比一个月的你都能干。',
+  q4a: '你要的是答案，哪怕难听。',
+  q4b: '你把对方的沉默翻译了一百遍，大部分是错的。',
+  q4c: '你在等对方先开口，等着等着就成了一种姿态。',
+  q4d: '你不是不在意，你是练会了不追问。',
+  q5a: '比起吵架，你更怕自己不存在。',
+  q5b: '你可以退，但不能被安排。',
+  q5c: '你能忍很多事，忍不了被说成另一个人。',
+  q5d: '你怕的不是没人陪，是没人真的懂。',
+  q6a: '你不是想逃，你只是需要一张新桌子。',
+  q6b: '你早就知道是哪个习惯，只是还没到 deadline。',
+  q6c: '那句没说出口的话，比任何事都占地方。',
+  q6d: '没关系，没想好也是一种状态，别硬逼自己出答案。',
+}
+
+/* ---------- 配对 ---------- */
 function elementPair(a, b){
   const ea = ELEMENT[a], eb = ELEMENT[b]
   const table = {
@@ -499,24 +570,13 @@ function elementPair(a, b){
   return table[ea + eb] || table[eb + ea] || { sc: 70, word: '两个不一样的人，慢慢磨', adv: ['别急着改对方，先弄明白他为什么那样。', '吵架时先停十分钟，再说下一句。'] }
 }
 
-/* 数字配对：分数 + 一句话 */
-const NUM_PAIR = {
-  '12':7,'13':6,'14':6,'15':9,'16':7,'17':8,'18':5,'19':6,
-  '23':7,'24':8,'25':6,'26':7,'27':6,'28':9,'29':7,
-  '34':6,'35':8,'36':9,'37':7,'38':5,'39':8,
-  '45':4,'46':8,'47':7,'48':9,'49':7,
-  '56':7,'57':8,'58':5,'59':6,
-  '67':6,'68':6,'69':9,
-  '78':6,'79':7,
-  '89':5,
-}
+const NUM_PAIR = { '12':7,'13':6,'14':6,'15':9,'16':7,'17':8,'18':5,'19':6,'23':7,'24':8,'25':6,'26':7,'27':6,'28':9,'29':7,'34':6,'35':8,'36':9,'37':7,'38':5,'39':8,'45':4,'46':8,'47':7,'48':9,'49':7,'56':7,'57':8,'58':5,'59':6,'67':6,'68':6,'69':9,'78':6,'79':7,'89':5 }
 function numPair(a, b){
   const x = a <= 9 ? a : reduceNumber(a), y = b <= 9 ? b : reduceNumber(b)
   const k = [x, y].sort((p, q) => p - q).join('')
   const sc = NUM_PAIR[k] || 6
   return { sc: sc * 10 + 5, a: x, b: y }
 }
-
 const NUM_WORD = {
   5: '你们节奏差得有点远，一个想稳下来，一个还在找方向。这不是错，但要有人先妥协。',
   6: '能过，只是很多事得摊开说。你们俩都容易觉得「我不说你也该懂」。',
@@ -529,21 +589,44 @@ const MONTHS = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','
 const MDAYS = [31,29,31,30,31,30,31,31,30,31,30,31]
 const NOW_Y = new Date().getFullYear()
 
-const state = { page: 'home', report: null }
+const state = { page: 'home', qi: 0, answers: [], report: null }
 const view = document.getElementById('view')
 const backBtn = document.getElementById('back')
 const foot = document.getElementById('foot')
 
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-function dayOpts(m, max){ const n = max || MDAYS[m-1]; let o=''; for (let d=1; d<=n; d++) o += '<option value="'+d+'">'+d+'日</option>'; return o }
+function dayOpts(m){ const n = MDAYS[m-1]; let o=''; for (let d=1; d<=n; d++) o += '<option value="'+d+'">'+d+'日</option>'; return o }
 function yearOpts(sel){ let o=''; for (let y=NOW_Y; y>=NOW_Y-100; y--) o += '<option value="'+y+'"'+(y===sel?' selected':'')+'>'+y+'年</option>'; return o }
 
 function renderHome(){
   return `
   <div class="hero">
-    <div class="kicker">三 分 钟 玄 学</div>
-    <h2>先算你自己，<br>想的话再算<em>你们</em></h2>
-    <p>填你自己的生日，出一份：星座、生命数字、今天该小心什么。<br>想的话，再填一个你在意的人，多一段「你们俩」。</p>
+    <div class="kicker">六 句 话 · 一 份 报 告</div>
+    <h2>先问你六句，<br>再算你<em>带的东西</em></h2>
+    <p>不是填个生日就蹦一堆话——先答六道，看你现在是什么状态，<br>再把星座、生命数字、今天、还有你们俩，说清楚。</p>
+  </div>
+  <button class="btn" id="start">开始作答</button>
+  <div class="share">不用登录，不用联网，答完就在这台手机上出结果。</div>`
+}
+
+function renderQuiz(){
+  const q = QUIZ[state.qi]
+  const bars = QUIZ.map((_, i) => '<i class="' + (i <= state.qi ? 'on' : '') + '"></i>').join('')
+  return `
+  <div class="qwrap">
+    <div class="qbar">${bars}</div>
+    <div class="qmeta">第 ${state.qi + 1} / ${QUIZ.length} 题</div>
+    <p class="qtext">${esc(q.q)}</p>
+    ${q.opts.map((o, i) => '<button class="opt" data-opt="' + i + '">' + esc(o.t) + '</button>').join('')}
+  </div>`
+}
+
+function renderInfo(){
+  return `
+  <div class="hero" style="padding:22px 2px 6px">
+    <div class="kicker">六 句 答 完 了</div>
+    <h2 style="font-size:24px">最后两件小事</h2>
+    <p>填生日只是为了算星座和数字，不会用它找你。<br>不填第二个人也只出你自己那份。</p>
   </div>
 
   <div class="block">
@@ -553,18 +636,17 @@ function renderHome(){
       <select id="sm">${MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('')}</select>
       <select id="sd">${dayOpts(1)}</select>
     </div>
-    <p class="hint">填公历生日，不知道也没关系，按身份证上的算。</p>
+    <p class="hint">填公历生日，按身份证上的算。</p>
   </div>
 
   <div class="block">
     <div class="ttl">第二步 · 你在意的人（可选）</div>
-    <p class="hint" style="margin:0 0 10px">不填也行——只算你自己。填了就多一段：你们配不配、哪里最像、哪里最容易吵。</p>
+    <p class="hint" style="margin:0 0 10px">不填也行，只算你自己。填了就多一段：你们配不配、哪里最像、哪里最容易吵。</p>
     <div class="row">
       <select id="oy" style="flex:1.4"><option value="">不知道</option>${yearOpts()}</select>
       <select id="om"><option value="">月</option>${MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('')}</select>
       <select id="od"><option value="">日</option>${dayOpts(1)}</select>
     </div>
-    <p class="hint">只知道星座也行，下面直接选。</p>
     <div class="row" style="margin-top:8px">
       <select id="os">
         <option value="">不知道生日？直接选他的星座</option>
@@ -576,12 +658,11 @@ function renderHome(){
   <div class="block">
     <div class="ttl">第三步 · 想问一件事吗（可选）</div>
     <input type="text" id="tq" placeholder="比如：这工作要不要辞" maxlength="40">
-    <p class="hint">填了就抽三张牌（过去 / 现在 / 未来）；不填就不抽，报告里没这一段。</p>
+    <p class="hint">填了就抽三张牌（过去 / 现在 / 未来）；不填就不抽。</p>
   </div>
 
   <button class="btn" id="go">生成我的报告</button>
-  <p class="err hide" id="err"></p>
-  <div class="share" style="margin-top:18px">报告不用登录、不用联网，算完就在这台手机上。</div>`
+  <p class="err hide" id="err"></p>`
 }
 
 function renderReport(){
@@ -590,11 +671,19 @@ function renderReport(){
   const t = SIGN_TEXT[me.sign.name] || { bits: [], eye: '', one: '' }
   const meNum = r.meNum
   const life = meNum.numbers[0]
+  const v = r.verdict || []
 
   let html = `
   <div class="res">
     <div class="c">
-      <div class="head"><span class="lab">你 是</span><span class="sc">${r.date}</span></div>
+      <div class="head"><span class="lab">你 现 在 的 状 态</span><span class="sc">${r.date}</span></div>
+      <p class="tone">${v.slice(0, 2).map(x => esc(x)).join('')}</p>
+      <p class="tone" style="margin-top:10px">${v.slice(2, 4).map(x => esc(x)).join('')}</p>
+      <p class="quote">${esc(v[4] || '')}</p>
+    </div>
+
+    <div class="c">
+      <div class="head"><span class="lab">你 是</span><span class="sc">${r.signDate}</span></div>
       <p class="bigth">${esc(me.sign.name)}</p>
       <div class="tagrow">
         <span class="tag g">${esc(me.sign.element)}</span>
@@ -649,7 +738,6 @@ function renderReport(){
       <h3 class="sec">三条相处建议</h3>
       <ul class="adv">${p.adv.map(a=>'<li>'+esc(a)+'</li>').join('')}</ul>
     </div>
-
     <div class="c">
       <div class="head"><span class="lab">数字合不合</span><span class="sc">${p.numA} × ${p.numB}</span></div>
       <p class="tone">${esc(p.numWord)}</p>
@@ -660,8 +748,8 @@ function renderReport(){
     html += `
     <div class="c">
       <div class="head"><span class="lab">想 看 你 们 俩</span><span class="sc">可选</span></div>
-      <p class="tone">这份报告只算了你自己。回去填上另一个人的生日（或直接选他的星座），会多出一整段：你们合不合、哪里最像、哪里最容易吵、三条建议。</p>
-      <button class="btn ghost" data-again style="margin-top:18px">加一个人再算</button>
+      <p class="tone">这份只算你自己。回去填上另一个人的生日（或直接选他的星座），会多出一整段：你们合不合、哪里最像、哪里最容易吵。</p>
+      <button class="btn ghost" data-again style="margin-top:16px">加一个人再算</button>
     </div>`
   }
 
@@ -691,11 +779,23 @@ function render(){
   const home = state.page === 'home'
   backBtn.classList.toggle('hide', home)
   foot.classList.toggle('hide', !home)
-  view.innerHTML = home ? renderHome() : renderReport()
+  if (state.page === 'home') view.innerHTML = renderHome()
+  else if (state.page === 'quiz') view.innerHTML = renderQuiz()
+  else if (state.page === 'info') view.innerHTML = renderInfo()
+  else view.innerHTML = renderReport()
   window.scrollTo({ top: 0, behavior: 'instant' })
 }
 
-backBtn.addEventListener('click', () => { state.page = 'home'; state.report = null; render() })
+backBtn.addEventListener('click', () => {
+  if (state.page === 'quiz') {
+    if (state.qi > 0) { state.qi--; state.answers.pop(); render() }
+    else { state.page = 'home'; render() }
+  } else if (state.page === 'info') {
+    state.page = 'quiz'; state.qi = QUIZ.length - 1; render()
+  } else {
+    state.page = 'home'; state.report = null; render()
+  }
+})
 
 document.addEventListener('change', (e) => {
   const id = e.target.id
@@ -706,8 +806,18 @@ document.addEventListener('change', (e) => {
 })
 
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-again]')
-  if (t){ state.page = 'home'; state.report = null; render(); return }
+  if (e.target.id === 'start'){ state.page = 'quiz'; state.qi = 0; state.answers = []; render(); return }
+  const ag = e.target.closest('[data-again]')
+  if (ag){ state.page = 'home'; state.report = null; render(); return }
+
+  const o = e.target.closest('.opt')
+  if (o){
+    const idx = Number(o.getAttribute('data-opt'))
+    state.answers[state.qi] = QUIZ[state.qi].opts[idx].k
+    if (state.qi < QUIZ.length - 1){ state.qi++; render() }
+    else { state.page = 'info'; render() }
+    return
+  }
 
   if (e.target.id === 'go'){
     try {
@@ -725,8 +835,7 @@ document.addEventListener('click', (e) => {
 
       let pair = null
       if (os){
-        const other = SIGN_BY_NAME(os)
-        pair = buildPair(me, other, null, meNum)
+        pair = buildPair(me, SIGN_BY_NAME(os), null, meNum)
       } else if (om && od){
         const oyN = oy ? Number(oy) : sy
         const other = computeStar(oyN, Number(om), Number(od))
@@ -739,7 +848,10 @@ document.addEventListener('click', (e) => {
       const q = document.getElementById('tq').value.trim()
       let tarot = null
       if (q) { try { tarot = computeTarot({ mode: 'three', question: q }) } catch (e) {} }
-      state.report = { me, meNum, pair, tarot, date: todayStr() }
+
+      const verdict = state.answers.map(k => VERDICT[k]).filter(Boolean)
+
+      state.report = { me, meNum, pair, tarot, verdict, date: todayStr(), signDate: sy + '-' + String(sm).padStart(2,'0') + '-' + String(sd).padStart(2,'0') }
       state.page = 'report'
       render()
     } catch (err){ showErr(err.message || '算不出来，换个日期试试') }
@@ -758,7 +870,6 @@ function todayStr(){
   return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate())
 }
 
-/* 用当前年份拼日期喂引擎（星座只看月日） */
 function computeStar(y, m, d){
   const p = n => String(n).padStart(2,'0')
   try {
@@ -783,12 +894,11 @@ function buildPair(me, other, otherNum, meNum){
   const sameEl = ea === eb
   const like = sameEl
     ? '你们都是' + ea + '象——他不用解释你就懂，你想要什么他也知道。这种默契很难得。'
-    : '你们一个' + ea + '一个' + eb + '：' + (ep.word) + '。互补的地方比想象中多，前提是别嫌弃对方和你不一样。'
-  const clash = ep.adv[0] + (ep.adv[1] ? '' : '')
+    : '你们一个' + ea + '一个' + eb + '：' + ep.word + '。互补的地方比想象中多，前提是别嫌弃对方和你不一样。'
   return {
     otherName: b, ea, eb, total, word: ep.word,
     like, clash: ep.adv[0],
-    adv: ep.adv.concat([ '你适合在' + (ea === '火' || ea === '风' ? '行动前' : '情绪上') + '先开口一次，别等对方猜。' ]),
+    adv: ep.adv.concat(['你适合在' + (ea === '火' || ea === '风' ? '行动前' : '情绪上') + '先开口一次，别等对方猜。']),
     numA, numB, numSc: np.sc, numWord: NUM_WORD[Math.round(np.sc / 10)] || NUM_WORD[6]
   }
 }
