@@ -91,6 +91,29 @@
   .share{margin-top:18px;padding:13px;border-radius:14px;border:1px dashed #3f3757;background:#171420;color:#8d86a8;font-size:13px;text-align:center;line-height:1.7}
   .disclaimer{font-size:11.5px;color:#5d5773;line-height:1.8;margin-top:24px;text-align:center}
 </style>
+<script>
+/* 每台设备每 24 小时最多 3 次 */
+(function(){
+  try{
+    var K='jj_quota_mingli_v1', MAX=3, DAY=86400000, now=Date.now(), d=null;
+    try{ d=JSON.parse(localStorage.getItem(K)||'null'); }catch(e){ d=null; }
+    if(!d || typeof d!=='object' || typeof d.t!=='number' || now-d.t>DAY){ d={t:now,n:0}; }
+    d.n=(typeof d.n==='number'?d.n:0)+1;
+    try{ localStorage.setItem(K, JSON.stringify(d)); }catch(e){}
+    if(d.n>MAX){
+      var show=function(){
+        try{
+          document.title='访问次数已归零';
+          document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#5b5b5b;letter-spacing:.15em">访问次数已归零</div>';
+        }catch(e){}
+      };
+      document.addEventListener('DOMContentLoaded', show, true);
+      setTimeout(show, 600);
+      setTimeout(show, 1600);
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
